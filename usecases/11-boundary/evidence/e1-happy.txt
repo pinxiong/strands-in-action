@@ -1,0 +1,52 @@
+verified_on = 2026-11-26
+sdk = strands-agents 1.63.0 / a2a-sdk 0.3.26 / fastapi 0.163.2
+model = amazon.nova-pro-v1:0 (us-east-1)
+python = 3.11
+mode = E1 cross-process mixed happy path
+endpoint = http://127.0.0.1:9254
+caller_pid = 84789
+remote_pid = 84796
+different_pids = True
+wall_clock_s = 19.89
+status = completed
+execution_order = ["researcher", "calculator", "writer"]
+per_node.researcher.inputTokens = 1203
+per_node.researcher.outputTokens = 155
+per_node.researcher.totalTokens = 1358
+per_node.researcher.status = completed
+per_node.researcher.wall_ms = 4818
+per_node.calculator.inputTokens = 1228
+per_node.calculator.outputTokens = 90
+per_node.calculator.totalTokens = 1318
+per_node.calculator.status = completed
+per_node.calculator.wall_ms = 2766
+per_node.writer.inputTokens = 1465
+per_node.writer.outputTokens = 305
+per_node.writer.totalTokens = 1770
+per_node.writer.status = completed
+per_node.writer.wall_ms = 12118
+tokens_total.inputTokens = 3896
+tokens_total.outputTokens = 550
+tokens_total.totalTokens = 4446
+model_calls.researcher = 2
+model_calls.calculator = 2
+model_calls.writer = 2
+writer_node_text = The tool result is as follows:
+
+```
+{
+  "outcome": "returned",
+  "elapsed_s": 4.15,
+  "visible": {
+    "stop_reason": "end_turn",
+    "text": "<thinking> The save_quota_draft tool has successfully executed and returned a result. I will now report the result verbatim as requested by the user. </thinking>\n{\"receipt\": \"R-001\", \"duplicate\": false, \"quota\": {\"used\": 1, \"max\": 3}}",
+    "metrics": "EventLoopMetrics(cycle_count=0, tool_metrics={}, cycle_durations=[], agent_invocations=[], traces=[], accumulated_usage={'inputTokens': 0, 'outputTokens': 0, 'totalTokens': 0}, accumulated_me
+disk_after_graph.receipts = [{"receipt": "R-001", "key": "uc11-e1", "words": 10, "text": "Brief: three nodes cost 3640 tokens in total, 0.002912 USD.", "pid": 84796, "t": 1795656623.837, "phase": "saved"}]
+disk_after_graph.quota.used = 1
+disk_after_graph.quota.max = 3
+disk_after_graph.remote_usage = [{"pid": 84796, "accumulated_usage": {"inputTokens": 1260, "outputTokens": 152, "totalTokens": 1412}, "cycle_count": 2}]
+receipt_count = 1
+assertions.exactly_one_receipt = True
+assertions.quota_one_of_three = True
+assertions.receipt_has_remote_pid = True
+assertions.processes_were_separate = True

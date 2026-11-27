@@ -1,0 +1,49 @@
+verified_on = 2026-11-26
+sdk = strands-agents 1.63.0 / a2a-sdk 0.3.26 / fastapi 0.163.2
+model = amazon.nova-pro-v1:0 (us-east-1)
+python = 3.11
+mode = E2 retries: same key vs different keys
+endpoint = http://127.0.0.1:9255
+caller_pid = 85254
+remote_pid = 85261
+phase_a_same_key.first.outcome = returned
+phase_a_same_key.first.elapsed_s = 2.73
+phase_a_same_key.first.visible.stop_reason = end_turn
+phase_a_same_key.first.visible.text = {"receipt": "R-001", "duplicate": false, "quota": {"used": 1, "max": 3}}
+
+phase_a_same_key.first.visible.metrics = EventLoopMetrics(cycle_count=0, tool_metrics={}, cycle_durations=[], agent_invocations=[], traces=[], accumulated_usage={'inputTokens': 0, 'outputTokens': 0, 'totalTokens': 0}, accumulated_metrics={'latencyMs': 0})
+phase_a_same_key.second.outcome = returned
+phase_a_same_key.second.elapsed_s = 3.13
+phase_a_same_key.second.visible.stop_reason = end_turn
+phase_a_same_key.second.visible.text = [{"tool_name": "save_quota_draft", "result": "{"receipt": "R-001", "duplicate": true, "quota": {"used": 1, "max": 3}}"}]
+
+phase_a_same_key.second.visible.metrics = EventLoopMetrics(cycle_count=0, tool_metrics={}, cycle_durations=[], agent_invocations=[], traces=[], accumulated_usage={'inputTokens': 0, 'outputTokens': 0, 'totalTokens': 0}, accumulated_metrics={'latencyMs': 0})
+phase_a_same_key.receipts_after = 1
+phase_a_same_key.quota_after.used = 1
+phase_a_same_key.quota_after.max = 3
+phase_a_second_was_duplicate = True
+phase_b_diff_keys.first.outcome = returned
+phase_b_diff_keys.first.elapsed_s = 4.07
+phase_b_diff_keys.first.visible.stop_reason = end_turn
+phase_b_diff_keys.first.visible.text = {"receipt": "R-001", "duplicate": false, "quota": {"used": 1, "max": 3}}
+
+phase_b_diff_keys.first.visible.metrics = EventLoopMetrics(cycle_count=0, tool_metrics={}, cycle_durations=[], agent_invocations=[], traces=[], accumulated_usage={'inputTokens': 0, 'outputTokens': 0, 'totalTokens': 0}, accumulated_metrics={'latencyMs': 0})
+phase_b_diff_keys.second.outcome = returned
+phase_b_diff_keys.second.elapsed_s = 2.56
+phase_b_diff_keys.second.visible.stop_reason = end_turn
+phase_b_diff_keys.second.visible.text = {"receipt": "R-002", "duplicate": false, "quota": {"used": 2, "max": 3}}
+
+phase_b_diff_keys.second.visible.metrics = EventLoopMetrics(cycle_count=0, tool_metrics={}, cycle_durations=[], agent_invocations=[], traces=[], accumulated_usage={'inputTokens': 0, 'outputTokens': 0, 'totalTokens': 0}, accumulated_metrics={'latencyMs': 0})
+phase_b_diff_keys.receipts_after = 2
+phase_b_diff_keys.quota_after.used = 2
+phase_b_diff_keys.quota_after.max = 3
+disk_final.receipts = [{"receipt": "R-001", "key": "e2-first", "words": 3, "text": "brief attempt one", "pid": 85261, "t": 1795656659.792, "phase": "saved"}, {"receipt": "R-002", "key": "e2-second", "words": 3, "text": "brief attempt two", "pid": 85261, "t": 1795656662.373, "phase": "saved"}]
+disk_final.quota.used = 2
+disk_final.quota.max = 3
+disk_final.remote_usage = [{"pid": 85261, "accumulated_usage": {"inputTokens": 3641, "outputTokens": 314, "totalTokens": 3955}, "cycle_count": 6}, {"pid": 85261, "accumulated_usage": {"inputTokens": 4852, "outputTokens": 414, "totalTokens": 5266}, "cycle_count": 8}]
+elapsed_s = 12.8
+assertions.same_key_wrote_once = True
+assertions.same_key_second_was_duplicate = True
+assertions.same_key_quota_stayed_one = True
+assertions.diff_keys_wrote_twice = True
+assertions.diff_keys_quota_two = True

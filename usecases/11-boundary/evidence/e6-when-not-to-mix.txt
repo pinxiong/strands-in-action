@@ -1,0 +1,56 @@
+verified_on = 2026-11-26
+sdk = strands-agents 1.63.0 / a2a-sdk 0.3.26 / fastapi 0.163.2
+model = amazon.nova-pro-v1:0 (us-east-1)
+python = 3.11
+mode = E6 when not to mix: local Graph vs cross-process mixed
+endpoint = http://127.0.0.1:9259
+caller_pid = 89919
+local.wall_clock_s = 9.19
+local.status = completed
+local.execution_order = ["researcher", "calculator", "writer"]
+local.tokens_total = 3832
+local.model_calls.researcher = 2
+local.model_calls.calculator = 2
+local.model_calls.writer = 2
+local.writer_view = The brief has been successfully saved locally. The brief states: "Three nodes cost 3640 tokens in total, 0.002912 USD."
+
+local.disk_writes = 1
+local_disk.receipts = []
+local_disk.quota.used = 0
+local_disk.quota.max = 3
+local_disk.remote_usage = []
+remote_pid = 89984
+mixed.wall_clock_s = 14.64
+mixed.status = completed
+mixed.execution_order = ["researcher", "calculator", "writer"]
+mixed.tokens_total = 4308
+mixed.model_calls.researcher = 2
+mixed.model_calls.calculator = 2
+mixed.model_calls.writer = 2
+mixed.writer_view = The tool result verbatim is:
+```
+{
+  "outcome": "returned",
+  "elapsed_s": 3.23,
+  "visible": {
+    "stop_reason": "end_turn",
+    "text": "<thinking> The tool has successfully executed and returned the result. I need to report the result verbatim as instructed. </thinking> {\"receipt\": \"R-001\", \"duplicate\": false, \"quota\": {\"used\": 1, \"max\": 3}}\n",
+    "metrics": "EventLoopMetrics(cyc
+mixed.disk_writes = 1
+mixed_disk.receipts = [{"receipt": "R-001", "key": "uc11-e1", "words": 10, "text": "Brief: three nodes cost 3640 tokens in total, 0.002912 USD.", "pid": 89984, "t": 1795662268.967, "phase": "saved"}]
+mixed_disk.quota.used = 1
+mixed_disk.quota.max = 3
+mixed_disk.remote_usage = [{"pid": 89984, "accumulated_usage": {"inputTokens": 1261, "outputTokens": 144, "totalTokens": 1405}, "cycle_count": 2}]
+elapsed_s = 25.28
+comparison.local_wall_clock_s = 9.19
+comparison.mixed_wall_clock_s = 14.64
+comparison.boundary_latency_overhead_s = 5.45
+comparison.local_failure_modes = ["process crash (shared fate)"]
+comparison.mixed_failure_modes = ["process crash (shared fate)", "network timeout -> unknown state", "remote quota exhaustion", "reply lost after remote write"]
+comparison.local_write_visibility = in-process return value + local ledger
+comparison.mixed_write_visibility = wire reply (may be missing) + must read back disk
+assertions.both_completed = True
+assertions.same_execution_order = True
+assertions.local_write_stayed_in_process = True
+assertions.mixed_write_crossed_the_boundary = True
+assertions.mixed_adds_failure_modes = True

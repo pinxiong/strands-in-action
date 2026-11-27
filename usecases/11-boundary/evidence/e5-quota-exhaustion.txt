@@ -1,0 +1,49 @@
+verified_on = 2026-11-26
+sdk = strands-agents 1.63.0 / a2a-sdk 0.3.26 / fastapi 0.163.2
+model = amazon.nova-pro-v1:0 (us-east-1)
+python = 3.11
+mode = E5 quota exhaustion and the idempotency key
+endpoint = http://127.0.0.1:9258
+caller_pid = 88720
+remote_pid = 88723
+quota_max = 2
+three_writes.first.outcome = returned
+three_writes.first.elapsed_s = 3.2
+three_writes.first.visible.stop_reason = end_turn
+three_writes.first.visible.text = {"receipt": "R-001", "duplicate": false, "quota": {"used": 1, "max": 2}}
+
+three_writes.first.visible.metrics = EventLoopMetrics(cycle_count=0, tool_metrics={}, cycle_durations=[], agent_invocations=[], traces=[], accumulated_usage={'inputTokens': 0, 'outputTokens': 0, 'totalTokens': 0}, accumulated_metrics={'latencyMs': 0})
+three_writes.second.outcome = returned
+three_writes.second.elapsed_s = 2.73
+three_writes.second.visible.stop_reason = end_turn
+three_writes.second.visible.text = {"receipt": "R-002", "duplicate": false, "quota": {"used": 2, "max": 2}}
+
+three_writes.second.visible.metrics = EventLoopMetrics(cycle_count=0, tool_metrics={}, cycle_durations=[], agent_invocations=[], traces=[], accumulated_usage={'inputTokens': 0, 'outputTokens': 0, 'totalTokens': 0}, accumulated_metrics={'latencyMs': 0})
+three_writes.third.outcome = returned
+three_writes.third.elapsed_s = 2.95
+three_writes.third.visible.stop_reason = end_turn
+three_writes.third.visible.text = <thinking> The tool call to save_quota_draft has resulted in an error indicating that the quota is exhausted. I will report this result verbatim as requested. </thinking> 
+Error: RuntimeError - quota exhausted: 2/2 writes used
+
+three_writes.third.visible.metrics = EventLoopMetrics(cycle_count=0, tool_metrics={}, cycle_durations=[], agent_invocations=[], traces=[], accumulated_usage={'inputTokens': 0, 'outputTokens': 0, 'totalTokens': 0}, accumulated_metrics={'latencyMs': 0})
+disk_after_three.receipts = [{"receipt": "R-001", "key": "e5-first", "words": 3, "text": "brief number one", "pid": 88723, "t": 1795662118.515, "phase": "saved"}, {"receipt": "R-002", "key": "e5-second", "words": 3, "text": "brief number two", "pid": 88723, "t": 1795662120.889, "phase": "saved"}]
+disk_after_three.quota.used = 2
+disk_after_three.quota.max = 2
+disk_after_three.remote_usage = [{"pid": 88723, "accumulated_usage": {"inputTokens": 1204, "outputTokens": 93, "totalTokens": 1297}, "cycle_count": 2}, {"pid": 88723, "accumulated_usage": {"inputTokens": 2410, "outputTokens": 188, "totalTokens": 2598}, "cycle_count": 4}, {"pid": 88723, "accumulated_usage": {"inputTokens": 3600, "outputTokens": 312, "totalTokens": 3912}, "cycle_count": 6}]
+retry_first_key_after_exhaustion.outcome = returned
+retry_first_key_after_exhaustion.elapsed_s = 2.52
+retry_first_key_after_exhaustion.visible.stop_reason = end_turn
+retry_first_key_after_exhaustion.visible.text = <thinking> The tool has returned a result. I will report this result verbatim as requested by the user. </thinking> 
+{"receipt": "R-001", "duplicate": true, "quota": {"used": 2, "max": 2}}
+
+retry_first_key_after_exhaustion.visible.metrics = EventLoopMetrics(cycle_count=0, tool_metrics={}, cycle_durations=[], agent_invocations=[], traces=[], accumulated_usage={'inputTokens': 0, 'outputTokens': 0, 'totalTokens': 0}, accumulated_metrics={'latencyMs': 0})
+disk_after_retry.receipts = [{"receipt": "R-001", "key": "e5-first", "words": 3, "text": "brief number one", "pid": 88723, "t": 1795662118.515, "phase": "saved"}, {"receipt": "R-002", "key": "e5-second", "words": 3, "text": "brief number two", "pid": 88723, "t": 1795662120.889, "phase": "saved"}]
+disk_after_retry.quota.used = 2
+disk_after_retry.quota.max = 2
+disk_after_retry.remote_usage = [{"pid": 88723, "accumulated_usage": {"inputTokens": 1204, "outputTokens": 93, "totalTokens": 1297}, "cycle_count": 2}, {"pid": 88723, "accumulated_usage": {"inputTokens": 2410, "outputTokens": 188, "totalTokens": 2598}, "cycle_count": 4}, {"pid": 88723, "accumulated_usage": {"inputTokens": 3600, "outputTokens": 312, "totalTokens": 3912}, "cycle_count": 6}, {"pid": 88723, "accumulated_usage": {"inputTokens": 4809, "outputTokens": 445, "totalTokens": 5254}, "cycle_count": 8}]
+elapsed_s = 11.73
+assertions.two_writes_landed = True
+assertions.third_write_failed_on_quota = True
+assertions.retry_of_first_key_is_duplicate = True
+assertions.still_two_receipts = True
+assertions.quota_still_two_of_two = True

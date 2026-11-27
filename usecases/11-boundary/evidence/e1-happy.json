@@ -1,0 +1,87 @@
+{
+  "verified_on": "2026-11-26",
+  "sdk": "strands-agents 1.63.0 / a2a-sdk 0.3.26 / fastapi 0.163.2",
+  "model": "amazon.nova-pro-v1:0 (us-east-1)",
+  "python": "3.11",
+  "mode": "E1 cross-process mixed happy path",
+  "endpoint": "http://127.0.0.1:9254",
+  "caller_pid": 84789,
+  "remote_pid": 84796,
+  "different_pids": true,
+  "wall_clock_s": 19.89,
+  "status": "completed",
+  "execution_order": [
+    "researcher",
+    "calculator",
+    "writer"
+  ],
+  "per_node": {
+    "researcher": {
+      "inputTokens": 1203,
+      "outputTokens": 155,
+      "totalTokens": 1358,
+      "status": "completed",
+      "wall_ms": 4818
+    },
+    "calculator": {
+      "inputTokens": 1228,
+      "outputTokens": 90,
+      "totalTokens": 1318,
+      "status": "completed",
+      "wall_ms": 2766
+    },
+    "writer": {
+      "inputTokens": 1465,
+      "outputTokens": 305,
+      "totalTokens": 1770,
+      "status": "completed",
+      "wall_ms": 12118
+    }
+  },
+  "tokens_total": {
+    "inputTokens": 3896,
+    "outputTokens": 550,
+    "totalTokens": 4446
+  },
+  "model_calls": {
+    "researcher": 2,
+    "calculator": 2,
+    "writer": 2
+  },
+  "writer_node_text": "The tool result is as follows:\n\n```\n{\n  \"outcome\": \"returned\",\n  \"elapsed_s\": 4.15,\n  \"visible\": {\n    \"stop_reason\": \"end_turn\",\n    \"text\": \"<thinking> The save_quota_draft tool has successfully executed and returned a result. I will now report the result verbatim as requested by the user. </thinking>\\n{\\\"receipt\\\": \\\"R-001\\\", \\\"duplicate\\\": false, \\\"quota\\\": {\\\"used\\\": 1, \\\"max\\\": 3}}\",\n    \"metrics\": \"EventLoopMetrics(cycle_count=0, tool_metrics={}, cycle_durations=[], agent_invocations=[], traces=[], accumulated_usage={'inputTokens': 0, 'outputTokens': 0, 'totalTokens': 0}, accumulated_me",
+  "disk_after_graph": {
+    "receipts": [
+      {
+        "receipt": "R-001",
+        "key": "uc11-e1",
+        "words": 10,
+        "text": "Brief: three nodes cost 3640 tokens in total, 0.002912 USD.",
+        "pid": 84796,
+        "t": 1795656623.837,
+        "phase": "saved"
+      }
+    ],
+    "quota": {
+      "used": 1,
+      "max": 3
+    },
+    "remote_usage": [
+      {
+        "pid": 84796,
+        "accumulated_usage": {
+          "inputTokens": 1260,
+          "outputTokens": 152,
+          "totalTokens": 1412
+        },
+        "cycle_count": 2
+      }
+    ]
+  },
+  "receipt_count": 1,
+  "assertions": {
+    "exactly_one_receipt": true,
+    "quota_one_of_three": true,
+    "receipt_has_remote_pid": true,
+    "processes_were_separate": true
+  }
+}

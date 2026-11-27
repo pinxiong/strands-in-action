@@ -1,0 +1,113 @@
+{
+  "verified_on": "2026-11-26",
+  "sdk": "strands-agents 1.63.0 / a2a-sdk 0.3.26 / fastapi 0.163.2",
+  "model": "amazon.nova-pro-v1:0 (us-east-1)",
+  "python": "3.11",
+  "mode": "E4 readback + same-key retry after timeout",
+  "endpoint": "http://127.0.0.1:9257",
+  "caller_pid": 85496,
+  "remote_pid": 85503,
+  "step1_timeout_call": {
+    "outcome": "exception",
+    "elapsed_s": 4.25,
+    "exception": "A2AClientTimeoutError: Timeout Error: Client Request timed out"
+  },
+  "disk_after_timeout": {
+    "receipts": [
+      {
+        "receipt": "R-001",
+        "key": "e4",
+        "words": 4,
+        "pid": 85503,
+        "t": 1795656681.368,
+        "phase": "written_before_reply"
+      }
+    ],
+    "quota": {
+      "used": 1,
+      "max": 3
+    },
+    "remote_usage": [
+      {
+        "pid": 85503,
+        "accumulated_usage": {
+          "inputTokens": 1250,
+          "outputTokens": 95,
+          "totalTokens": 1345
+        },
+        "cycle_count": 2
+      }
+    ]
+  },
+  "step2_readback": {
+    "outcome": "returned",
+    "elapsed_s": 3.08,
+    "visible": {
+      "stop_reason": "end_turn",
+      "text": "{\"quota\": {\"used\": 1, \"max\": 3}, \"receipts\": [{\"receipt\": \"R-001\", \"key\": \"e4\", \"words\": 4, \"pid\": 85503, \"t\": 1795656681.368, \"phase\": \"written_before_reply\"}]}\n",
+      "metrics": "EventLoopMetrics(cycle_count=0, tool_metrics={}, cycle_durations=[], agent_invocations=[], traces=[], accumulated_usage={'inputTokens': 0, 'outputTokens': 0, 'totalTokens': 0}, accumulated_metrics={'latencyMs': 0})"
+    }
+  },
+  "step3_same_key_retry": {
+    "outcome": "returned",
+    "elapsed_s": 10.92,
+    "visible": {
+      "stop_reason": "end_turn",
+      "text": "The tool result is verbatim: `{\"receipt\": \"R-001\", \"duplicate\": true, \"quota\": {\"used\": 1, \"max\": 3}}`\n",
+      "metrics": "EventLoopMetrics(cycle_count=0, tool_metrics={}, cycle_durations=[], agent_invocations=[], traces=[], accumulated_usage={'inputTokens': 0, 'outputTokens': 0, 'totalTokens': 0}, accumulated_metrics={'latencyMs': 0})"
+    }
+  },
+  "disk_after_retry": {
+    "receipts": [
+      {
+        "receipt": "R-001",
+        "key": "e4",
+        "words": 4,
+        "pid": 85503,
+        "t": 1795656681.368,
+        "phase": "written_before_reply"
+      }
+    ],
+    "quota": {
+      "used": 1,
+      "max": 3
+    },
+    "remote_usage": [
+      {
+        "pid": 85503,
+        "accumulated_usage": {
+          "inputTokens": 1250,
+          "outputTokens": 95,
+          "totalTokens": 1345
+        },
+        "cycle_count": 2
+      },
+      {
+        "pid": 85503,
+        "accumulated_usage": {
+          "inputTokens": 2515,
+          "outputTokens": 237,
+          "totalTokens": 2752
+        },
+        "cycle_count": 4
+      },
+      {
+        "pid": 85503,
+        "accumulated_usage": {
+          "inputTokens": 3781,
+          "outputTokens": 358,
+          "totalTokens": 4139
+        },
+        "cycle_count": 6
+      }
+    ]
+  },
+  "elapsed_s": 26.06,
+  "assertions": {
+    "timeout_was_unknown_not_failure": true,
+    "readback_found_the_receipt": true,
+    "retry_returned_duplicate": true,
+    "still_exactly_one_receipt": true,
+    "quota_still_one": true
+  }
+}

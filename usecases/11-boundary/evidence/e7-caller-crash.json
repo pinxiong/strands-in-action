@@ -1,0 +1,47 @@
+{
+  "verified_on": "2026-11-26",
+  "sdk": "strands-agents 1.63.0 / a2a-sdk 0.3.26 / fastapi 0.163.2",
+  "model": "amazon.nova-pro-v1:0 (us-east-1)",
+  "python": "3.11",
+  "mode": "E7 caller crash: the remote write survives",
+  "endpoint": "http://127.0.0.1:9260",
+  "caller_pid": 90216,
+  "remote_pid": 90217,
+  "child_pid": 90238,
+  "child_killed_at_s": 3.02,
+  "child_returncode": -9,
+  "disk_after_child_death": {
+    "receipts": [
+      {
+        "receipt": "R-001",
+        "key": "e7",
+        "words": 6,
+        "pid": 90217,
+        "t": 1795662291.979,
+        "phase": "written_before_reply"
+      }
+    ],
+    "quota": {
+      "used": 1,
+      "max": 3
+    },
+    "remote_usage": []
+  },
+  "readback_by_new_caller": {
+    "outcome": "returned",
+    "elapsed_s": 6.27,
+    "visible": {
+      "stop_reason": "end_turn",
+      "text": "```json\n{\n  \"quota\": {\n    \"used\": 1,\n    \"max\": 3\n  },\n  \"receipts\": [\n    {\n      \"receipt\": \"R-001\",\n      \"key\": \"e7\",\n      \"words\": 6,\n      \"pid\": 90217,\n      \"t\": 1795662291.979,\n      \"phase\": \"written_before_reply\"\n    }\n  ]\n}\n```\n",
+      "metrics": "EventLoopMetrics(cycle_count=0, tool_metrics={}, cycle_durations=[], agent_invocations=[], traces=[], accumulated_usage={'inputTokens': 0, 'outputTokens': 0, 'totalTokens': 0}, accumulated_metrics={'latencyMs': 0})"
+    }
+  },
+  "elapsed_s": 15.21,
+  "assertions": {
+    "child_was_killed": true,
+    "receipt_survived_caller_death": true,
+    "receipt_key_is_e7": true,
+    "quota_consumed": true,
+    "new_caller_can_read_receipt": true
+  }
+}

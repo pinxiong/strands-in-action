@@ -1,0 +1,115 @@
+{
+  "verified_on": "2026-11-26",
+  "sdk": "strands-agents 1.63.0 / a2a-sdk 0.3.26 / fastapi 0.163.2",
+  "model": "amazon.nova-pro-v1:0 (us-east-1)",
+  "python": "3.11",
+  "mode": "E2 retries: same key vs different keys",
+  "endpoint": "http://127.0.0.1:9255",
+  "caller_pid": 85254,
+  "remote_pid": 85261,
+  "phase_a_same_key": {
+    "first": {
+      "outcome": "returned",
+      "elapsed_s": 2.73,
+      "visible": {
+        "stop_reason": "end_turn",
+        "text": "{\"receipt\": \"R-001\", \"duplicate\": false, \"quota\": {\"used\": 1, \"max\": 3}}\n",
+        "metrics": "EventLoopMetrics(cycle_count=0, tool_metrics={}, cycle_durations=[], agent_invocations=[], traces=[], accumulated_usage={'inputTokens': 0, 'outputTokens': 0, 'totalTokens': 0}, accumulated_metrics={'latencyMs': 0})"
+      }
+    },
+    "second": {
+      "outcome": "returned",
+      "elapsed_s": 3.13,
+      "visible": {
+        "stop_reason": "end_turn",
+        "text": "[{\"tool_name\": \"save_quota_draft\", \"result\": \"{\"receipt\": \"R-001\", \"duplicate\": true, \"quota\": {\"used\": 1, \"max\": 3}}\"}]\n",
+        "metrics": "EventLoopMetrics(cycle_count=0, tool_metrics={}, cycle_durations=[], agent_invocations=[], traces=[], accumulated_usage={'inputTokens': 0, 'outputTokens': 0, 'totalTokens': 0}, accumulated_metrics={'latencyMs': 0})"
+      }
+    },
+    "receipts_after": 1,
+    "quota_after": {
+      "used": 1,
+      "max": 3
+    }
+  },
+  "phase_a_second_was_duplicate": true,
+  "phase_b_diff_keys": {
+    "first": {
+      "outcome": "returned",
+      "elapsed_s": 4.07,
+      "visible": {
+        "stop_reason": "end_turn",
+        "text": "{\"receipt\": \"R-001\", \"duplicate\": false, \"quota\": {\"used\": 1, \"max\": 3}}\n",
+        "metrics": "EventLoopMetrics(cycle_count=0, tool_metrics={}, cycle_durations=[], agent_invocations=[], traces=[], accumulated_usage={'inputTokens': 0, 'outputTokens': 0, 'totalTokens': 0}, accumulated_metrics={'latencyMs': 0})"
+      }
+    },
+    "second": {
+      "outcome": "returned",
+      "elapsed_s": 2.56,
+      "visible": {
+        "stop_reason": "end_turn",
+        "text": "{\"receipt\": \"R-002\", \"duplicate\": false, \"quota\": {\"used\": 2, \"max\": 3}}\n",
+        "metrics": "EventLoopMetrics(cycle_count=0, tool_metrics={}, cycle_durations=[], agent_invocations=[], traces=[], accumulated_usage={'inputTokens': 0, 'outputTokens': 0, 'totalTokens': 0}, accumulated_metrics={'latencyMs': 0})"
+      }
+    },
+    "receipts_after": 2,
+    "quota_after": {
+      "used": 2,
+      "max": 3
+    }
+  },
+  "disk_final": {
+    "receipts": [
+      {
+        "receipt": "R-001",
+        "key": "e2-first",
+        "words": 3,
+        "text": "brief attempt one",
+        "pid": 85261,
+        "t": 1795656659.792,
+        "phase": "saved"
+      },
+      {
+        "receipt": "R-002",
+        "key": "e2-second",
+        "words": 3,
+        "text": "brief attempt two",
+        "pid": 85261,
+        "t": 1795656662.373,
+        "phase": "saved"
+      }
+    ],
+    "quota": {
+      "used": 2,
+      "max": 3
+    },
+    "remote_usage": [
+      {
+        "pid": 85261,
+        "accumulated_usage": {
+          "inputTokens": 3641,
+          "outputTokens": 314,
+          "totalTokens": 3955
+        },
+        "cycle_count": 6
+      },
+      {
+        "pid": 85261,
+        "accumulated_usage": {
+          "inputTokens": 4852,
+          "outputTokens": 414,
+          "totalTokens": 5266
+        },
+        "cycle_count": 8
+      }
+    ]
+  },
+  "elapsed_s": 12.8,
+  "assertions": {
+    "same_key_wrote_once": true,
+    "same_key_second_was_duplicate": true,
+    "same_key_quota_stayed_one": true,
+    "diff_keys_wrote_twice": true,
+    "diff_keys_quota_two": true
+  }
+}
