@@ -8,7 +8,7 @@
 |---|---|---|
 | 主站（canonical） | https://xiongpin.dev/posts/orchestrating-boundary/ | 待发布（`content/posts/orchestrating-boundary.md`，发布时翻 `draft: false` 并 push） |
 | AWS Builder Center | `https://builder.aws.com/content/<BC_ID>/orchestrating-agents-when-the-boundary-moves-so-do-the-guarantees` | 待发布（`publish/orchestrating-boundary.md`，正文 20514 字符 < 40000 上限） |
-| Dev.to | `https://dev.to/aws-builders/orchestrating-agents-when-the-boundary-moves-so-do-the-guarantees-XXXX` | 待发布（`publish/devto.md`，与 article.md 已 in sync） |
+| Dev.to | `https://dev.to/pinxiongcn/orchestrating-agents-when-the-boundary-moves-so-do-the-guarantees-o63` | 待发布（`publish/devto.md`，与 article.md 已 in sync） |
 
 > Verified on 2026-11-26 against `strands-agents` 1.63.0, `a2a-sdk` 0.3.26,
 > Python 3.11 and Bedrock in `us-east-1`. The model is `amazon.nova-pro-v1:0`.
@@ -60,5 +60,5 @@ SDK 逐字源码块 4 个（`evidence/source-blocks.md`，`src/gen_source_blocks
 1. 主站 `draft: false` + push；Dev.to 发布；BC 发布
 2. BC 三判据：正式 `/content/` URL 200 + 标题正确 + og:image 目标封面；`verify_live_covers.py` ALL PASS
 3. 回写 `PIPELINE_STATE.md`：`stage=published` / `published_at` / `last_published_date=收口日`
-4. 回填 `https://builder.aws.com/content/<BC_ID>/orchestrating-agents-when-the-boundary-moves-so-do-the-guarantees` / `https://dev.to/aws-builders/orchestrating-agents-when-the-boundary-moves-so-do-the-guarantees-XXXX` 至本文件与 Slack 文案；记 D+0 台账
+4. 回填 `https://builder.aws.com/content/<BC_ID>/orchestrating-agents-when-the-boundary-moves-so-do-the-guarantees` / `https://dev.to/pinxiongcn/orchestrating-agents-when-the-boundary-moves-so-do-the-guarantees-o63` 至本文件与 Slack 文案；记 D+0 台账
 5. 无 Medium 任何动作
