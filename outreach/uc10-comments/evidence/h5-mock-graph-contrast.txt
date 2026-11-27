@@ -1,0 +1,39 @@
+=== H5 | minimal no-LLM Graph: text report vs agent-level exception ===
+fixture = E8.inner_researcher_disk_text (verbatim) = "The explode tool failed with an error: \"RuntimeError - injected tool failure.\""
+disk_record_path = /var/folders/dl/mqb8jzq922784p2j3r_qbw8h0000gq/T/uc10-h5-ne3rbknp/researcher-disk-record.txt
+marker = "injected tool failure" (verbatim from e8_failure_workflow_condition.py:30)
+control variable = ONLY the audit node's reporting channel; disk record is byte-identical.
+
+--- mode=text_report ---
+graph_raised = ""
+audit_node_status = "completed"
+audit_node_text = "audit: AUDIT: read disk record; error_marker_found=True; marker=injected tool failure"
+audit_disk_text_seen = "The explode tool failed with an error: \"RuntimeError - injected tool failure.\"\n"
+audit_caught = ""
+audit_marker_found_on_disk = true
+graph_status = "completed"
+execution_order = ["audit", "sink"]
+downstream_sink_ran = true
+failed_nodes = 0
+completed_nodes = 2
+marker_in_audit_result_text = true
+
+--- mode=agent_raise ---
+graph_raised = ""
+audit_node_status = "failed"
+audit_node_text = "audit: agent-level exception: injected tool failure found in disk record"
+audit_disk_text_seen = "The explode tool failed with an error: \"RuntimeError - injected tool failure.\"\n"
+audit_caught = "RuntimeError: agent-level exception: injected tool failure found in disk record"
+audit_marker_found_on_disk = true
+graph_status = "failed"
+execution_order = ["audit"]
+downstream_sink_ran = false
+failed_nodes = 1
+completed_nodes = 0
+marker_in_audit_result_text = true
+
+CHECK same disk record in both modes? True
+CHECK text report -> Graph completed + downstream ran? True
+CHECK agent-level exception -> Graph failed + downstream pruned + no raise? True
+VERDICT H5: PASS
+MEANING: reading disk finds the error either way; in the two reporting channels tested, the text-only report left the Graph COMPLETED while the agent-level exception (surfaced as a FAILED node) made it FAILED.

@@ -1,0 +1,15 @@
+=== H2 | on-disk record carries the error marker (read-disk can catch it) ===
+evidence_json = usecases/10-mixed/evidence/e7-failure-inner-swarm.json , e8-failure-workflow-condition.json
+-- probe definition verbatim --
+VERBATIM usecases/10-mixed/src/e8_failure_workflow_condition.py:30: ERROR_MARKER = "injected tool failure"
+-- E8 real evidence fields (verbatim values) --
+E8 inner_error_marker_in_researcher_disk_text = true
+E8 inner_researcher_disk_text = "The explode tool failed with an error: \"RuntimeError - injected tool failure.\""
+E8 inner_task_status_on_disk = {"researcher": "completed", "calculator": "completed", "writer": "completed"}
+E8 inner_workflow_reported = "🎉 Workflow 'uc10-inner-swallowed-91625' completed successfully! (3/3 tasks succeeded - 100.0%)"
+-- deterministic check --
+CHECK 'injected tool failure' in inner_researcher_disk_text? True
+CHECK 'injected tool failure' in any status value? False  (control: status alone stays clean)
+CHECK 'injected tool failure' in inner_workflow_reported? False
+VERDICT H2: PASS
+MEANING: disk text is the only honest signal here; status/report strings do not contain it.

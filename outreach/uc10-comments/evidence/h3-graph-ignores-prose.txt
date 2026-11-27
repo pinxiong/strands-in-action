@@ -1,0 +1,26 @@
+=== H3 | Graph completion status keys on NodeResult.status (from stop_reason); a condition predicate does read state.results text, but E8's text held no error marker ===
+evidence_json = usecases/10-mixed/evidence/e7-failure-inner-swarm.json , e8-failure-workflow-condition.json
+-- SDK verbatim source --
+VERBATIM .venv/lib/python3.11/site-packages/strands/multiagent/graph.py:1008:         completed_batch = [node for node in completed_batch if node.execution_status != Status.FAILED]
+VERBATIM .venv/lib/python3.11/site-packages/strands/multiagent/graph.py:1171:             if node_result.status == Status.FAILED:
+VERBATIM .venv/lib/python3.11/site-packages/strands/multiagent/graph.py:1175:                 node.execution_status = Status.COMPLETED
+VERBATIM usecases/10-mixed/src/e8_failure_workflow_condition.py:45:     return " ".join(str(nr) for nr in (state.results or {}).values())
+-- E7 swallowed: error TEXT reaches sink, Graph still COMPLETED --
+E7 swallowed.inner_error_marker_in_graph_node_text = true
+E7 swallowed.inner_error_marker_reaches_sink_prompt = true
+E7 swallowed.graph_node_text_swarm_src = "scout: The explode tool failed with an error: \"RuntimeError - injected tool failure\"."
+E7 swallowed.graph_status = "completed"
+E7 swallowed.graph_treated_inner_failure_as_success = true
+E7 swallowed.execution_order = ["swarm_src", "sink"]
+-- E8 condition predicate: cannot see inner failure in state.results text --
+E8 wf_stage_node_text = "The workflow 'uc10-inner-swallowed-91625' completed successfully! (3/3 tasks succeeded - 100.0%)\n"
+E8 inner_error_marker_in_wf_stage_node_text = false
+E8 predicate_saw_inner_failure_marker = false
+E8 condition_could_classify_inner_failure = false
+E8 branch_taken = "ok_writer"
+E8 graph_status = "completed"
+-- deterministic check --
+CHECK prose marker reached sink but Graph completed? True
+CHECK predicate saw no marker yet Graph completed? True
+VERDICT H3: PASS
+MEANING: an audit node that only writes 'I found an error' as text will still leave the Graph COMPLETED.

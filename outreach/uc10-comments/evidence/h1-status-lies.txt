@@ -1,0 +1,20 @@
+=== H1 | swallowed failure: status fields say completed/success while actually failed ===
+evidence_json = usecases/10-mixed/evidence/e7-failure-inner-swarm.json , e8-failure-workflow-condition.json
+-- SDK verbatim source (status chain) --
+VERBATIM .venv/lib/python3.11/site-packages/strands_tools/workflow.py:472:             status = "success" if stop_reason != "error" else "error"
+VERBATIM .venv/lib/python3.11/site-packages/strands_tools/workflow.py:662:                                     "status": ("completed" if result["status"] == "success" else "error"),
+VERBATIM .venv/lib/python3.11/site-packages/strands_tools/workflow.py:691:             workflow["status"] = "completed"
+VERBATIM .venv/lib/python3.11/site-packages/strands_tools/workflow.py:697:             success_rate = (completed_count / total_tasks) * 100 if total_tasks > 0 else 0
+VERBATIM .venv/lib/python3.11/site-packages/strands/multiagent/graph.py:1143:                     agent_status = Status.COMPLETED
+VERBATIM .venv/lib/python3.11/site-packages/strands/multiagent/base.py:44:     COMPLETED = "completed"
+-- E8 real evidence fields (verbatim values) --
+E8 inner_task_status_on_disk = {"researcher": "completed", "calculator": "completed", "writer": "completed"}
+E8 inner_workflow_status = "completed"
+E8 inner_workflow_reported = "🎉 Workflow 'uc10-inner-swallowed-91625' completed successfully! (3/3 tasks succeeded - 100.0%)"
+E8 inner_workflow_reports_100pct_success = true
+E8 inner_actually_failed = true
+-- deterministic check --
+CHECK every task_results[*].status in (completed, success)? True  values=["completed", "completed", "completed"]
+CHECK inner_workflow_reports_100pct_success and inner_actually_failed both True? True
+VERDICT H1: PASS
+MEANING: option A's 'check status' half cannot detect this failure: every status is honest-looking.

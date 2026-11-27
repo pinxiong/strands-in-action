@@ -1,0 +1,25 @@
+=== H4 | agent-level exception -> inner Swarm failed -> outer Graph failed + downstream pruned ===
+evidence_json = usecases/10-mixed/evidence/e7-failure-inner-swarm.json , e8-failure-workflow-condition.json
+-- probe mechanism verbatim (AfterModelCallEvent hook) --
+VERBATIM usecases/10-mixed/src/e7_failure_inner_swarm.py:54:     raise RuntimeError("injected agent-level failure")
+VERBATIM usecases/10-mixed/src/e7_failure_inner_swarm.py:64:         swarm_agents["scout"].hooks.add_callback(AfterModelCallEvent, crash)
+-- SDK verbatim source: failed node prunes downstream --
+VERBATIM .venv/lib/python3.11/site-packages/strands/multiagent/graph.py:1171:             if node_result.status == Status.FAILED:
+VERBATIM .venv/lib/python3.11/site-packages/strands/multiagent/graph.py:1008:         completed_batch = [node for node in completed_batch if node.execution_status != Status.FAILED]
+-- E7 agent_raise real evidence fields (verbatim values) --
+E7 agent_raise.inner_swarm_status = "failed"
+E7 agent_raise.graph_status = "failed"
+E7 agent_raise.execution_order = ["swarm_src"]
+E7 agent_raise.failed_nodes = 1
+E7 agent_raise.downstream_sink_ran = false
+E7 agent_raise.graph_raised = ""
+E7 agent_raise.graph_treated_inner_failure_as_success = false
+-- control group: swallowed (same inner failure, no agent-level exception) --
+E7 swallowed.inner_swarm_status = "completed"
+E7 swallowed.graph_status = "completed"
+E7 swallowed.failed_nodes = 0
+E7 swallowed.downstream_sink_ran = true
+-- deterministic check --
+CHECK agent_raise inner failed AND graph failed AND sink pruned? True
+VERDICT H4: PASS
+MEANING: agent-level exception is the verified channel that makes the Graph SEE the failure.
