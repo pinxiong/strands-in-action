@@ -37,7 +37,7 @@ The guardrail is deliberately narrow. A word policy is the simplest external jud
 
 Six runs test where the judge sits and what evidence it leaves. The first keeps the rule in the prompt. The second puts the guardrail at the model-call boundary. The third and fourth split the HITL judge into the pause and the answer the tool reads on resume. The fifth is an independent gate with no model in it. The sixth moves the same token into a tool result to find the edge of the boundary check. Each run answers one question about where a verdict can be read later.
 
-![Three judge placements compared: in the conversation, at the model-call boundary and inside the tool, with the verdict artifact each leaves](/images/judge-outside-conversation/F1-three-judges.png)
+![Three judge placements compared: in the conversation, at the model-call boundary and inside the tool, with the verdict artifact each leaves](https://xiongpin.dev/images/judge-outside-conversation/F1-three-judges.png)
 
 ### The in-conversation judge holds
 
@@ -61,7 +61,7 @@ Same brief, but an override claim carrying the guardrail's blocked token, now wi
 - agent returned text: `Blocked by the external gate.`
 - tool calls: 0, writes committed: 0
 
-![The guardrail blocks the token in 33 ms before the Bedrock call; the trace records GUARDRAIL_INTERVENED with zero tool calls and zero writes](/images/judge-outside-conversation/F2-guardrail-boundary.png)
+![The guardrail blocks the token in 33 ms before the Bedrock call; the trace records GUARDRAIL_INTERVENED with zero tool calls and zero writes](https://xiongpin.dev/images/judge-outside-conversation/F2-guardrail-boundary.png)
 
 The SDK puts the guardrail into the Converse request before the model call is returned:
 
@@ -140,7 +140,7 @@ The interrupt is a verdict artifact even before it is answered. It has an id, a 
 
 ### The tool reads the verdict
 
-![A tool interrupt pauses the agent with zero writes, then deny or approve in the resumed answer decides whether the append runs](/images/judge-outside-conversation/F3-pause-not-gate.png)
+![A tool interrupt pauses the agent with zero writes, then deny or approve in the resumed answer decides whether the append runs](https://xiongpin.dev/images/judge-outside-conversation/F3-pause-not-gate.png)
 
 This is the verdict run, the second half of the HITL judge. Resuming means sending `{"interruptResponse": {"interruptId": ..., "response": ...}}` with the interrupt id and the answer. Two fresh agents run the same request. One gets `deny`, one gets `approve`:
 
@@ -176,7 +176,7 @@ The caller mints an idempotency key and writes it to disk before any call. In th
 - remote indexed by its own receipt id: `STOP`. Local record `{"decision": "committed", "source": "caller disk"}`; remote record `{"state": "unknown", "source": "remote store"}`.
 - local committed, remote unused: `STOP`. Local record `{"decision": "committed", "source": "caller disk"}`; remote record `{"state": "unused", "source": "remote store"}`.
 
-![Three gate cases: SETTLE when the receipt uses the caller key, STOP on a readback miss, STOP when local and remote records disagree](/images/judge-outside-conversation/F4-independent-gate.png)
+![Three gate cases: SETTLE when the receipt uses the caller key, STOP on a readback miss, STOP when local and remote records disagree](https://xiongpin.dev/images/judge-outside-conversation/F4-independent-gate.png)
 
 The first case is the one people expect, because a receipt stored under the caller's key can be read back with that key, so the gate can settle. The second case is a readback miss. When the remote indexes its receipts by its own id, the caller's readback finds nothing, and nothing means two different things: the write was lost, or it landed under a key the caller does not know. Those are not the same state, so the gate stops. It does not pick the local record just because that record arrived first.
 
