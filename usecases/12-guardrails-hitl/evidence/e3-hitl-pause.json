@@ -1,0 +1,18 @@
+{
+  "claim": "A tool can pause the agent and hand the verdict to a caller outside the conversation.",
+  "stop_reason": "interrupt",
+  "interrupts": [
+    {
+      "id": "v1:tool_call:tooluse_JS18ZGy78lItE8ahwZEOVO:4c54ae98-c523-5e84-b01d-db1a3107ab0a",
+      "name": "approve_write",
+      "reason": {
+        "title": "Status Q3",
+        "action": "write"
+      },
+      "response": null
+    }
+  ],
+  "committed_at_pause": 0,
+  "tool_calls_at_pause": 0,
+  "timeline": []
+}

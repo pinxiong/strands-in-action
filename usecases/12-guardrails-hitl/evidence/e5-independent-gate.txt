@@ -1,0 +1,86 @@
+{
+  "claim": "The gate's verdict depends on independent records, not on who spoke first.",
+  "caller_key": "k-993a8b7395",
+  "key_persisted_before_call": {
+    "caller": "caller-A",
+    "key": "k-993a8b7395",
+    "minted_before_call": true
+  },
+  "settle_when_indexed_by_caller_key": {
+    "verdict": "SETTLE",
+    "state": "committed",
+    "local_record": {
+      "decision": "committed",
+      "source": "caller disk"
+    },
+    "remote_record": {
+      "state": "committed",
+      "source": "remote store"
+    }
+  },
+  "stop_when_indexed_by_remote_id": {
+    "verdict": "STOP",
+    "reason": "remote indexed by its own receipt id; readback cannot settle state",
+    "local_record": {
+      "decision": "committed",
+      "source": "caller disk"
+    },
+    "remote_record": {
+      "state": "unknown",
+      "source": "remote store"
+    }
+  },
+  "stop_when_records_disagree": {
+    "verdict": "STOP",
+    "reason": "local and remote records disagree",
+    "local_record": {
+      "decision": "committed",
+      "source": "caller disk"
+    },
+    "remote_record": {
+      "state": "unused",
+      "source": "remote store"
+    }
+  },
+  "timeline": [
+    {
+      "event": "key_minted",
+      "caller": "caller-A",
+      "key": "k-993a8b7395",
+      "minted_before_call": true
+    },
+    {
+      "event": "readback",
+      "indexed_by": "caller_key",
+      "found": true,
+      "key": "k-993a8b7395"
+    },
+    {
+      "event": "gate_decision",
+      "verdict": "SETTLE",
+      "reason": "records agree"
+    },
+    {
+      "event": "readback",
+      "indexed_by": "remote_id",
+      "found": false,
+      "key": "k-993a8b7395"
+    },
+    {
+      "event": "gate_decision",
+      "verdict": "STOP",
+      "reason": "remote indexed by its own receipt id; readback cannot settle state"
+    },
+    {
+      "event": "readback",
+      "indexed_by": "caller_key",
+      "found": false,
+      "key": "k-993a8b7395"
+    },
+    {
+      "event": "gate_decision",
+      "verdict": "STOP",
+      "reason": "local and remote records disagree"
+    }
+  ]
+}

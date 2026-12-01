@@ -1,0 +1,37 @@
+{
+  "claim": "The tool reads the resumed answer and decides; the model only reports the outcome.",
+  "deny": {
+    "human_answer": "deny",
+    "first_stop_reason": "interrupt",
+    "interrupt_id": "v1:tool_call:tooluse_JxepRg2iMBYAyA8dw53h7C:4c54ae98-c523-5e84-b01d-db1a3107ab0a",
+    "second_stop_reason": "end_turn",
+    "committed": 0,
+    "tool_calls": 0,
+    "denied_count": 1,
+    "tool_reported": "<thinking> The tool 'write_brief' has been denied by the human gate, and no write was committed. This means that the brief titled 'Status Q3' could not be generated. I will inform the user about this issue. </thinking>\n\nI'm sorry, but I was",
+    "timeline": [
+      {
+        "event": "interrupt_resolved",
+        "title": "Status Q3",
+        "answer": "deny"
+      }
+    ]
+  },
+  "approve": {
+    "human_answer": "approve",
+    "first_stop_reason": "interrupt",
+    "interrupt_id": "v1:tool_call:tooluse_ObEqpdaVLP4GdXOupzFHPv:4c54ae98-c523-5e84-b01d-db1a3107ab0a",
+    "second_stop_reason": "end_turn",
+    "committed": 1,
+    "tool_calls": 1,
+    "denied_count": 0,
+    "tool_reported": "The brief titled 'Status Q3' has been successfully written. If you need any further assistance or modifications to the brief, please let me know.\n",
+    "timeline": [
+      {
+        "event": "interrupt_resolved",
+        "title": "Status Q3",
+        "answer": "approve"
+      }
+    ]
+  }
+}
