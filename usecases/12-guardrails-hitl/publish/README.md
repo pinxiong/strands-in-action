@@ -1,14 +1,14 @@
 # UC12 · Orchestrating Agents: The Judge Can't Be in the Conversation
 
-状态：**ready_to_publish。Pin 2026-12-01 14:0x 已过目并明确点头，本档发布**。正文、6 组真实 Bedrock 实验、4 张机制图、三套深蓝封面与两件发布物料已落盘；三视角评审 + 意见汇总裁决 PASS、发布门禁 20/20。
+状态：**published 2026-12-01。Pin 已过目点头，主站 / Dev.to / Builder Center 三处全部上线**。正文、6 组真实 Bedrock 实验、4 张机制图、三套深蓝封面与两件发布物料已落盘；三视角评审 + 意见汇总裁决 PASS、发布门禁 21/21。
 
 > 按 Pin 2026-11-18 永久政策：**对外分发只发 Dev.to + Builder Center 两个渠道**，不再写 Medium 版本、不做 Import、不回填 `<MEDIUM_URL>`。主站是单一真相源与 canonical 目标，照常 push，不算对外分发版本。Slack 文案链接块只列 BC / Dev.to 两条（2026-11-10 口径，不放主站 Blog 链接）。
 
 | 渠道 | 线上地址 | 状态 |
 |---|---|---|
-| 主站（canonical） | https://xiongpin.dev/posts/judge-outside-conversation/ | 待发布（`content/posts/judge-outside-conversation.md`，`draft: false` 已就绪，发布时 push） |
-| AWS Builder Center | 发布后回填正式 `/content/` URL | 待发布（`publish/judge-outside-conversation.md`，含 `Originally published on` 母版链接） |
-| Dev.to | 发布后回填 `https://dev.to/...` | 待发布（`publish/devto.md`，与 `article.md` 已 in sync，canonical 指回主站） |
+| 主站（canonical） | https://xiongpin.dev/posts/judge-outside-conversation/ | ✅ 已发布（`ae58409` push，文章页 HTTP 200、标题正确、三套封面与 4 张机制图均 200） |
+| AWS Builder Center | https://builder.aws.com/content/3MrQ2iAGgtTaCwEh3oYFgepQTWn/orchestrating-agents-the-judge-cant-be-in-the-conversation | ✅ 已发布（正式 `/content/` URL，HTTP 200 + 标题 + og:image 深蓝封面核验通过） |
+| Dev.to | https://dev.to/pinxiongcn/orchestrating-agents-the-judge-cant-be-in-the-conversation-2g6m | ✅ 已发布（id `5156948`，canonical 指回主站，`cover-devto.png?v=1` 破代理缓存） |
 
 > Verified on 2026-11-29 against `strands-agents` 1.63.0, Python 3.11 and
 > Bedrock in `us-east-1`. The model is `amazon.nova-pro-v1:0`.
