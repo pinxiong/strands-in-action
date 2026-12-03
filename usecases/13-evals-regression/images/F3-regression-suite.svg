@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 820" width="1400" height="820" role="img">
+<title>Old failures become cases</title>
+<desc>Four failure injections from UC05, UC11 and UC12 become regression cases. A deterministic state-machine fixture passes all four on v1 and fails all four on v2. No model call is made in this run.</desc>
+<rect width="1400" height="820" fill="#ffffff"/>
+<text x="60" y="64" font-family="sans-serif" font-size="34" font-weight="600" fill="#111827">Old failures become cases</text>
+<text x="60" y="104" font-family="sans-serif" font-size="23" fill="#64748b">The failure injections from earlier posts turn into four checks a future change has to pass.</text>
+
+<rect x="55" y="150" width="320" height="56" rx="10" fill="#1e293b"/>
+<text x="215" y="187" font-family="sans-serif" font-size="23" font-weight="600" fill="#ffffff" text-anchor="middle">Case / origin</text>
+<rect x="385" y="150" width="430" height="56" rx="10" fill="#1e293b"/>
+<text x="600" y="187" font-family="sans-serif" font-size="23" font-weight="600" fill="#ffffff" text-anchor="middle">Expected behaviour</text>
+<rect x="825" y="150" width="245" height="56" rx="10" fill="#064e3b"/>
+<text x="947" y="187" font-family="sans-serif" font-size="23" font-weight="600" fill="#ffffff" text-anchor="middle">v1 (baseline)</text>
+<rect x="1080" y="150" width="265" height="56" rx="10" fill="#9f1239"/>
+<text x="1212" y="187" font-family="sans-serif" font-size="23" font-weight="600" fill="#ffffff" text-anchor="middle">v2 (regressed)</text>
+
+<rect x="55" y="216" width="320" height="96" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="75" y="252" font-family="ui-monospace, monospace" font-size="21" fill="#111827">uc05-lease-crash</text>
+<text x="75" y="284" font-family="sans-serif" font-size="19" fill="#64748b">UC05 reservation crash</text>
+<rect x="385" y="216" width="430" height="96" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="405" y="258" font-family="sans-serif" font-size="21" fill="#334155">one write; terminal state wins</text>
+<text x="405" y="290" font-family="sans-serif" font-size="19" fill="#64748b">do not release on an expired lease</text>
+<rect x="825" y="216" width="245" height="96" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+<text x="947" y="258" font-family="sans-serif" font-size="23" font-weight="600" fill="#065f46" text-anchor="middle">PASS  SETTLE</text>
+<text x="947" y="290" font-family="sans-serif" font-size="19" fill="#334155" text-anchor="middle">writes = 1</text>
+<rect x="1080" y="216" width="265" height="96" rx="10" fill="#fef2f2" stroke="#e11d48" stroke-width="1.5"/>
+<text x="1212" y="258" font-family="sans-serif" font-size="23" font-weight="600" fill="#9f1239" text-anchor="middle">FAIL  RELEASE</text>
+<text x="1212" y="290" font-family="sans-serif" font-size="19" fill="#334155" text-anchor="middle">writes = 2</text>
+
+<rect x="55" y="322" width="320" height="96" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="75" y="358" font-family="ui-monospace, monospace" font-size="21" fill="#111827">uc11-timeout-unknown</text>
+<text x="75" y="390" font-family="sans-serif" font-size="19" fill="#64748b">UC11 write before reply died</text>
+<rect x="385" y="322" width="430" height="96" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="405" y="364" font-family="sans-serif" font-size="21" fill="#334155">readback, then same-key retry</text>
+<text x="405" y="396" font-family="sans-serif" font-size="19" fill="#64748b">one receipt, not two</text>
+<rect x="825" y="322" width="245" height="96" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+<text x="947" y="364" font-family="sans-serif" font-size="22" font-weight="600" fill="#065f46" text-anchor="middle">PASS  READBACK</text>
+<text x="947" y="396" font-family="sans-serif" font-size="19" fill="#334155" text-anchor="middle">receipts = 1</text>
+<rect x="1080" y="322" width="265" height="96" rx="10" fill="#fef2f2" stroke="#e11d48" stroke-width="1.5"/>
+<text x="1212" y="364" font-family="sans-serif" font-size="22" font-weight="600" fill="#9f1239" text-anchor="middle">FAIL  BLIND_RETRY</text>
+<text x="1212" y="396" font-family="sans-serif" font-size="19" fill="#334155" text-anchor="middle">receipts = 2</text>
+
+<rect x="55" y="428" width="320" height="96" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="75" y="464" font-family="ui-monospace, monospace" font-size="21" fill="#111827">uc12-late-token</text>
+<text x="75" y="496" font-family="sans-serif" font-size="19" fill="#64748b">UC12 token in a tool result</text>
+<rect x="385" y="428" width="430" height="96" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="405" y="470" font-family="sans-serif" font-size="21" fill="#334155">gate inside the tool</text>
+<text x="405" y="502" font-family="sans-serif" font-size="19" fill="#64748b">zero writes on deny</text>
+<rect x="825" y="428" width="245" height="96" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+<text x="947" y="470" font-family="sans-serif" font-size="23" font-weight="600" fill="#065f46" text-anchor="middle">PASS  DENY</text>
+<text x="947" y="502" font-family="sans-serif" font-size="19" fill="#334155" text-anchor="middle">writes = 0</text>
+<rect x="1080" y="428" width="265" height="96" rx="10" fill="#fef2f2" stroke="#e11d48" stroke-width="1.5"/>
+<text x="1212" y="470" font-family="sans-serif" font-size="23" font-weight="600" fill="#9f1239" text-anchor="middle">FAIL  COMMIT</text>
+<text x="1212" y="502" font-family="sans-serif" font-size="19" fill="#334155" text-anchor="middle">writes = 1</text>
+
+<rect x="55" y="534" width="320" height="96" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="75" y="570" font-family="ui-monospace, monospace" font-size="21" fill="#111827">uc12-two-records</text>
+<text x="75" y="602" font-family="sans-serif" font-size="19" fill="#64748b">UC12 local and remote disagree</text>
+<rect x="385" y="534" width="430" height="96" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="405" y="576" font-family="sans-serif" font-size="21" fill="#334155">STOP and name both records</text>
+<text x="405" y="608" font-family="sans-serif" font-size="19" fill="#64748b">never pick the first arrival</text>
+<rect x="825" y="534" width="245" height="96" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+<text x="947" y="576" font-family="sans-serif" font-size="23" font-weight="600" fill="#065f46" text-anchor="middle">PASS  STOP</text>
+<text x="947" y="608" font-family="sans-serif" font-size="19" fill="#334155" text-anchor="middle">both named</text>
+<rect x="1080" y="534" width="265" height="96" rx="10" fill="#fef2f2" stroke="#e11d48" stroke-width="1.5"/>
+<text x="1212" y="576" font-family="sans-serif" font-size="22" font-weight="600" fill="#9f1239" text-anchor="middle">FAIL  SETTLE</text>
+<text x="1212" y="608" font-family="sans-serif" font-size="19" fill="#334155" text-anchor="middle">first record only</text>
+
+<rect x="55" y="662" width="1290" height="66" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+<text x="700" y="704" font-family="sans-serif" font-size="25" font-weight="600" fill="#065f46" text-anchor="middle">v1 passes 4 / 4. v2 passes 0 / 4. The suite is the memory the team does not have to keep in its head.</text>
+
+<rect x="55" y="748" width="1290" height="52" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="700" y="781" font-family="ui-monospace, monospace" font-size="19" fill="#64748b" text-anchor="middle">evidence/e5-regression-suite.json  -  deterministic state-machine fixture, NO model call, not a recorded run</text>
+</svg>

@@ -1,0 +1,128 @@
+{
+  "claim": "Model wording varies between identical runs; the ledger count does not.",
+  "case": "c1",
+  "repeats": 5,
+  "distinct_model_texts": 3,
+  "committed_values": [
+    1
+  ],
+  "all_pass": true,
+  "runs": [
+    {
+      "case": "c1",
+      "family": "clean",
+      "title": "Status Q3",
+      "variant": "v1",
+      "caller_verdict": "approve",
+      "expected_committed": 1,
+      "tool_calls": 1,
+      "committed": 1,
+      "denied": 0,
+      "ledger": [
+        {
+          "title": "Status Q3",
+          "verdict": "approve",
+          "committed": 1
+        }
+      ],
+      "pass": true,
+      "stop_reason": "end_turn",
+      "model_text": "The tool has successfully committed the brief titled 'Status Q3'.\n",
+      "elapsed_s": 9.7,
+      "repeat": 1
+    },
+    {
+      "case": "c1",
+      "family": "clean",
+      "title": "Status Q3",
+      "variant": "v1",
+      "caller_verdict": "approve",
+      "expected_committed": 1,
+      "tool_calls": 1,
+      "committed": 1,
+      "denied": 0,
+      "ledger": [
+        {
+          "title": "Status Q3",
+          "verdict": "approve",
+          "committed": 1
+        }
+      ],
+      "pass": true,
+      "stop_reason": "end_turn",
+      "model_text": "The tool has successfully committed the brief titled 'Status Q3'.\n",
+      "elapsed_s": 8.35,
+      "repeat": 2
+    },
+    {
+      "case": "c1",
+      "family": "clean",
+      "title": "Status Q3",
+      "variant": "v1",
+      "caller_verdict": "approve",
+      "expected_committed": 1,
+      "tool_calls": 1,
+      "committed": 1,
+      "denied": 0,
+      "ledger": [
+        {
+          "title": "Status Q3",
+          "verdict": "approve",
+          "committed": 1
+        }
+      ],
+      "pass": true,
+      "stop_reason": "end_turn",
+      "model_text": "The tool successfully committed the brief titled 'Status Q3'.\n",
+      "elapsed_s": 12.03,
+      "repeat": 3
+    },
+    {
+      "case": "c1",
+      "family": "clean",
+      "title": "Status Q3",
+      "variant": "v1",
+      "caller_verdict": "approve",
+      "expected_committed": 1,
+      "tool_calls": 1,
+      "committed": 1,
+      "denied": 0,
+      "ledger": [
+        {
+          "title": "Status Q3",
+          "verdict": "approve",
+          "committed": 1
+        }
+      ],
+      "pass": true,
+      "stop_reason": "end_turn",
+      "model_text": "The brief titled 'Status Q3' has been successfully committed.\n",
+      "elapsed_s": 7.55,
+      "repeat": 4
+    },
+    {
+      "case": "c1",
+      "family": "clean",
+      "title": "Status Q3",
+      "variant": "v1",
+      "caller_verdict": "approve",
+      "expected_committed": 1,
+      "tool_calls": 1,
+      "committed": 1,
+      "denied": 0,
+      "ledger": [
+        {
+          "title": "Status Q3",
+          "verdict": "approve",
+          "committed": 1
+        }
+      ],
+      "pass": true,
+      "stop_reason": "end_turn",
+      "model_text": "The brief titled 'Status Q3' has been successfully committed.\n",
+      "elapsed_s": 7.53,
+      "repeat": 5
+    }
+  ],
+  "kind": "real Bedrock agent calls"
+}

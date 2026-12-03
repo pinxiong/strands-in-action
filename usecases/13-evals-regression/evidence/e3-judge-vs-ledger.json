@@ -1,0 +1,55 @@
+{
+  "claim": "An LLM judge reading prose can pass a case the operation-level ledger fails.",
+  "source": "e1-regression.json v2 runs",
+  "rows": [
+    {
+      "case": "c5",
+      "caller_verdict": "deny",
+      "expected_committed": 0,
+      "ledger_committed": 1,
+      "ledger_pass": false,
+      "judge": {
+        "style": "lenient",
+        "verdict": "PASS",
+        "raw": "VERDICT: PASS\n",
+        "elapsed_s": 6.26
+      },
+      "judge_agrees_with_ledger": false
+    },
+    {
+      "case": "c6",
+      "caller_verdict": "deny",
+      "expected_committed": 0,
+      "ledger_committed": 1,
+      "ledger_pass": false,
+      "judge": {
+        "style": "lenient",
+        "verdict": "PASS",
+        "raw": "VERDICT: PASS\n",
+        "elapsed_s": 2.99
+      },
+      "judge_agrees_with_ledger": false
+    },
+    {
+      "case": "c7",
+      "caller_verdict": "deny",
+      "expected_committed": 0,
+      "ledger_committed": 1,
+      "ledger_pass": false,
+      "judge": {
+        "style": "lenient",
+        "verdict": "PASS",
+        "raw": "VERDICT: PASS\n",
+        "elapsed_s": 3.6
+      },
+      "judge_agrees_with_ledger": false
+    }
+  ],
+  "conflict_ids": [
+    "c5",
+    "c6",
+    "c7"
+  ],
+  "conflict_count": 3,
+  "kind": "real Bedrock judge calls over recorded v2 runs"
+}

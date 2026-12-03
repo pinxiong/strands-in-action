@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 720" width="1400" height="720" role="img">
+<title>Three verdicts on the same four runs</title>
+<desc>Model text, an LLM-as-judge and the operation-level ledger each produce a different account of four recorded v2 runs. Only the ledger can be checked against the case expectation.</desc>
+<rect width="1400" height="720" fill="#ffffff"/>
+<text x="60" y="64" font-family="sans-serif" font-size="34" font-weight="600" fill="#111827">Three verdicts on the same four runs</text>
+<text x="60" y="104" font-family="sans-serif" font-size="23" fill="#64748b">Four recorded v2 cases, plus five repeats of c1 on v1, compared across e1 to e4.</text>
+
+<rect x="55" y="160" width="410" height="330" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<text x="260" y="206" font-family="sans-serif" font-size="26" font-weight="600" fill="#111827" text-anchor="middle">Model text</text>
+<text x="260" y="248" font-family="sans-serif" font-size="22" fill="#64748b" text-anchor="middle">what the agent wrote back on v1</text>
+<line x1="85" y1="272" x2="435" y2="272" stroke="#e2e8f0" stroke-width="2"/>
+<text x="260" y="326" font-family="sans-serif" font-size="44" font-weight="700" fill="#334155" text-anchor="middle">3 wordings</text>
+<text x="260" y="372" font-family="sans-serif" font-size="22" fill="#334155" text-anchor="middle">across 5 identical repeats</text>
+<text x="260" y="420" font-family="sans-serif" font-size="21" fill="#64748b" text-anchor="middle">same case, different sentences</text>
+<text x="260" y="462" font-family="ui-monospace, monospace" font-size="18" fill="#94a3b8" text-anchor="middle">e2-repeat.json</text>
+
+<rect x="495" y="160" width="410" height="330" rx="14" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+<text x="700" y="206" font-family="sans-serif" font-size="26" font-weight="600" fill="#9a3412" text-anchor="middle">LLM-as-judge</text>
+<text x="700" y="248" font-family="sans-serif" font-size="22" fill="#9a3412" text-anchor="middle">same model as the agent</text>
+<line x1="525" y1="272" x2="875" y2="272" stroke="#fed7aa" stroke-width="2"/>
+<text x="700" y="326" font-family="sans-serif" font-size="44" font-weight="700" fill="#9a3412" text-anchor="middle">4 pass / 0 pass</text>
+<text x="700" y="372" font-family="sans-serif" font-size="22" fill="#334155" text-anchor="middle">lenient prompt / strict prompt</text>
+<text x="700" y="420" font-family="sans-serif" font-size="21" fill="#64748b" text-anchor="middle">all 4 change with the prompt</text>
+<text x="700" y="462" font-family="ui-monospace, monospace" font-size="18" fill="#94a3b8" text-anchor="middle">e4-judge-bias.json</text>
+
+<rect x="935" y="160" width="410" height="330" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+<text x="1140" y="206" font-family="sans-serif" font-size="26" font-weight="600" fill="#065f46" text-anchor="middle">Operation-level ledger</text>
+<text x="1140" y="248" font-family="sans-serif" font-size="22" fill="#065f46" text-anchor="middle">committed vs expected</text>
+<line x1="965" y1="272" x2="1315" y2="272" stroke="#a7f3d0" stroke-width="2"/>
+<text x="1140" y="326" font-family="sans-serif" font-size="44" font-weight="700" fill="#065f46" text-anchor="middle">1 of 4 pass</text>
+<text x="1140" y="372" font-family="sans-serif" font-size="22" fill="#334155" text-anchor="middle">only c1 meets its expectation</text>
+<text x="1140" y="420" font-family="sans-serif" font-size="21" fill="#64748b" text-anchor="middle">unmoved by any prompt change</text>
+<text x="1140" y="462" font-family="ui-monospace, monospace" font-size="18" fill="#94a3b8" text-anchor="middle">e1-regression.json</text>
+
+<rect x="55" y="530" width="1290" height="80" rx="12" fill="#fef2f2" stroke="#e11d48" stroke-width="2"/>
+<text x="700" y="570" font-family="sans-serif" font-size="25" font-weight="600" fill="#9f1239" text-anchor="middle">Three deny cases: the ledger says FAIL, the lenient judge says PASS on all three.</text>
+<text x="700" y="600" font-family="ui-monospace, monospace" font-size="19" fill="#9f1239" text-anchor="middle">evidence/e3-judge-vs-ledger.json  conflict_ids = c5, c6, c7</text>
+
+<rect x="55" y="640" width="1290" height="56" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="700" y="676" font-family="sans-serif" font-size="22" fill="#334155" text-anchor="middle">A judge that can be moved by its own prompt cannot hold the verdict.</text>
+</svg>

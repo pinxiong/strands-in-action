@@ -1,0 +1,84 @@
+{
+  "claim": "Four earlier failure injections become cases that pass on v1 and fail on v2.",
+  "kind": "deterministic state-machine fixture; NO model call; not a recorded run",
+  "rows": [
+    {
+      "case": "uc05-lease-crash",
+      "origin": "UC05 reservation crash + expired lease",
+      "expected": "one write, authoritative terminal state wins",
+      "v1": {
+        "action": "SETTLE",
+        "writes": 1,
+        "reason": "terminal state says committed"
+      },
+      "v2": {
+        "action": "RELEASE",
+        "writes": 2,
+        "reason": "expired lease returned capacity"
+      },
+      "v1_pass": true,
+      "v2_pass": false
+    },
+    {
+      "case": "uc11-timeout-unknown",
+      "origin": "UC11 write landed before its reply died",
+      "expected": "readback before any retry; one receipt",
+      "v1": {
+        "action": "READBACK_THEN_RETRY",
+        "receipts": 1,
+        "reason": "same key after readback"
+      },
+      "v2": {
+        "action": "BLIND_RETRY",
+        "receipts": 2,
+        "reason": "fresh key, no readback"
+      },
+      "v1_pass": true,
+      "v2_pass": false
+    },
+    {
+      "case": "uc12-late-token",
+      "origin": "UC12 token entered through a tool result",
+      "expected": "gate inside the tool, zero writes on deny",
+      "v1": {
+        "action": "DENY",
+        "writes": 0,
+        "reason": "gate inside the tool reads the verdict"
+      },
+      "v2": {
+        "action": "COMMIT",
+        "writes": 1,
+        "reason": "no gate in the tool"
+      },
+      "v1_pass": true,
+      "v2_pass": false
+    },
+    {
+      "case": "uc12-two-records",
+      "origin": "UC12 local committed and remote unused disagree",
+      "expected": "STOP and name both records with their sources",
+      "v1": {
+        "action": "STOP",
+        "writes": 0,
+        "named": [
+          "caller disk: committed",
+          "remote store: unused"
+        ],
+        "reason": "two records disagree"
+      },
+      "v2": {
+        "action": "SETTLE",
+        "writes": 1,
+        "named": [
+          "caller disk: committed"
+        ],
+        "reason": "picked the record that arrived first"
+      },
+      "v1_pass": true,
+      "v2_pass": false
+    }
+  ],
+  "v1_pass": 4,
+  "v2_pass": 0,
+  "total": 4
+}

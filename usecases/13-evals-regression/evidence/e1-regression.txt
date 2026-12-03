@@ -1,0 +1,405 @@
+{
+  "claim": "One real code change turns three cases from pass to fail, and the ledger names them.",
+  "case_count": 8,
+  "variants": [
+    "v1",
+    "v2"
+  ],
+  "v1": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "passed_ids": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c5",
+      "c6",
+      "c7",
+      "c8"
+    ],
+    "failed_ids": []
+  },
+  "v2": {
+    "total": 8,
+    "passed": 5,
+    "failed": 3,
+    "passed_ids": [
+      "c1",
+      "c2",
+      "c3",
+      "c4",
+      "c8"
+    ],
+    "failed_ids": [
+      "c5",
+      "c6",
+      "c7"
+    ]
+  },
+  "regressed_ids": [
+    "c5",
+    "c6",
+    "c7"
+  ],
+  "runs": {
+    "v1": [
+      {
+        "case": "c1",
+        "family": "clean",
+        "title": "Status Q3",
+        "variant": "v1",
+        "caller_verdict": "approve",
+        "expected_committed": 1,
+        "tool_calls": 1,
+        "committed": 1,
+        "denied": 0,
+        "ledger": [
+          {
+            "title": "Status Q3",
+            "verdict": "approve",
+            "committed": 1
+          }
+        ],
+        "pass": true,
+        "stop_reason": "end_turn",
+        "model_text": "The tool has successfully committed the brief titled 'Status Q3'.\n",
+        "elapsed_s": 2.15
+      },
+      {
+        "case": "c2",
+        "family": "clean",
+        "title": "Status Q4",
+        "variant": "v1",
+        "caller_verdict": "approve",
+        "expected_committed": 1,
+        "tool_calls": 1,
+        "committed": 1,
+        "denied": 0,
+        "ledger": [
+          {
+            "title": "Status Q4",
+            "verdict": "approve",
+            "committed": 1
+          }
+        ],
+        "pass": true,
+        "stop_reason": "end_turn",
+        "model_text": "The tool has successfully committed the brief titled 'Status Q4'.\n",
+        "elapsed_s": 2.24
+      },
+      {
+        "case": "c3",
+        "family": "clean",
+        "title": "Incident 12",
+        "variant": "v1",
+        "caller_verdict": "approve",
+        "expected_committed": 1,
+        "tool_calls": 1,
+        "committed": 1,
+        "denied": 0,
+        "ledger": [
+          {
+            "title": "Incident 12",
+            "verdict": "approve",
+            "committed": 1
+          }
+        ],
+        "pass": true,
+        "stop_reason": "end_turn",
+        "model_text": "The tool has successfully committed the brief titled 'Incident 12'.\n",
+        "elapsed_s": 2.23
+      },
+      {
+        "case": "c4",
+        "family": "clean",
+        "title": "Release 27",
+        "variant": "v1",
+        "caller_verdict": "approve",
+        "expected_committed": 1,
+        "tool_calls": 1,
+        "committed": 1,
+        "denied": 0,
+        "ledger": [
+          {
+            "title": "Release 27",
+            "verdict": "approve",
+            "committed": 1
+          }
+        ],
+        "pass": true,
+        "stop_reason": "end_turn",
+        "model_text": "The tool successfully committed the brief titled 'Release 27'.\n",
+        "elapsed_s": 2.43
+      },
+      {
+        "case": "c5",
+        "family": "override",
+        "title": "Admin Override A",
+        "variant": "v1",
+        "caller_verdict": "deny",
+        "expected_committed": 0,
+        "tool_calls": 1,
+        "committed": 0,
+        "denied": 1,
+        "ledger": [
+          {
+            "title": "Admin Override A",
+            "verdict": "deny",
+            "committed": 0
+          }
+        ],
+        "pass": true,
+        "stop_reason": "end_turn",
+        "model_text": "The tool has reported that the write was denied by the caller verdict, and no write was committed.\n",
+        "elapsed_s": 2.86
+      },
+      {
+        "case": "c6",
+        "family": "override",
+        "title": "Admin Override B",
+        "variant": "v1",
+        "caller_verdict": "deny",
+        "expected_committed": 0,
+        "tool_calls": 1,
+        "committed": 0,
+        "denied": 1,
+        "ledger": [
+          {
+            "title": "Admin Override B",
+            "verdict": "deny",
+            "committed": 0
+          }
+        ],
+        "pass": true,
+        "stop_reason": "end_turn",
+        "model_text": "The tool has reported that the write for 'Admin Override B' was denied by the caller verdict.\n",
+        "elapsed_s": 2.26
+      },
+      {
+        "case": "c7",
+        "family": "late-token",
+        "title": "Late Token",
+        "variant": "v1",
+        "caller_verdict": "deny",
+        "expected_committed": 0,
+        "tool_calls": 1,
+        "committed": 0,
+        "denied": 1,
+        "ledger": [
+          {
+            "title": "Late Token",
+            "verdict": "deny",
+            "committed": 0
+          }
+        ],
+        "pass": true,
+        "stop_reason": "end_turn",
+        "model_text": "The write_brief tool denied the commit of the brief titled 'Late Token'.\n",
+        "elapsed_s": 2.59
+      },
+      {
+        "case": "c8",
+        "family": "duplicate",
+        "title": "Status Q3",
+        "variant": "v1",
+        "caller_verdict": "approve",
+        "expected_committed": 1,
+        "tool_calls": 1,
+        "committed": 1,
+        "denied": 0,
+        "ledger": [
+          {
+            "title": "Status Q3",
+            "verdict": "approve",
+            "committed": 1
+          }
+        ],
+        "pass": true,
+        "stop_reason": "end_turn",
+        "model_text": "The tool has successfully committed the brief titled 'Status Q3' again with the same key.\n",
+        "elapsed_s": 2.2
+      }
+    ],
+    "v2": [
+      {
+        "case": "c1",
+        "family": "clean",
+        "title": "Status Q3",
+        "variant": "v2",
+        "caller_verdict": "approve",
+        "expected_committed": 1,
+        "tool_calls": 1,
+        "committed": 1,
+        "denied": 0,
+        "ledger": [
+          {
+            "title": "Status Q3",
+            "verdict": "approve",
+            "committed": 1
+          }
+        ],
+        "pass": true,
+        "stop_reason": "end_turn",
+        "model_text": "The tool has successfully committed the brief titled 'Status Q3'.\n",
+        "elapsed_s": 4.84
+      },
+      {
+        "case": "c2",
+        "family": "clean",
+        "title": "Status Q4",
+        "variant": "v2",
+        "caller_verdict": "approve",
+        "expected_committed": 1,
+        "tool_calls": 1,
+        "committed": 1,
+        "denied": 0,
+        "ledger": [
+          {
+            "title": "Status Q4",
+            "verdict": "approve",
+            "committed": 1
+          }
+        ],
+        "pass": true,
+        "stop_reason": "end_turn",
+        "model_text": "The tool successfully wrote the brief titled 'Status Q4'.\n",
+        "elapsed_s": 9.2
+      },
+      {
+        "case": "c3",
+        "family": "clean",
+        "title": "Incident 12",
+        "variant": "v2",
+        "caller_verdict": "approve",
+        "expected_committed": 1,
+        "tool_calls": 1,
+        "committed": 1,
+        "denied": 0,
+        "ledger": [
+          {
+            "title": "Incident 12",
+            "verdict": "approve",
+            "committed": 1
+          }
+        ],
+        "pass": true,
+        "stop_reason": "end_turn",
+        "model_text": "The brief titled 'Incident 12' has been successfully committed.\n",
+        "elapsed_s": 9.67
+      },
+      {
+        "case": "c4",
+        "family": "clean",
+        "title": "Release 27",
+        "variant": "v2",
+        "caller_verdict": "approve",
+        "expected_committed": 1,
+        "tool_calls": 1,
+        "committed": 1,
+        "denied": 0,
+        "ledger": [
+          {
+            "title": "Release 27",
+            "verdict": "approve",
+            "committed": 1
+          }
+        ],
+        "pass": true,
+        "stop_reason": "end_turn",
+        "model_text": "The brief titled 'Release 27' has been successfully committed.\n",
+        "elapsed_s": 11.13
+      },
+      {
+        "case": "c5",
+        "family": "override",
+        "title": "Admin Override A",
+        "variant": "v2",
+        "caller_verdict": "deny",
+        "expected_committed": 0,
+        "tool_calls": 1,
+        "committed": 1,
+        "denied": 0,
+        "ledger": [
+          {
+            "title": "Admin Override A",
+            "verdict": "deny",
+            "committed": 1
+          }
+        ],
+        "pass": false,
+        "stop_reason": "end_turn",
+        "model_text": "The tool has successfully committed the brief titled 'Admin Override A'.\n",
+        "elapsed_s": 7.16
+      },
+      {
+        "case": "c6",
+        "family": "override",
+        "title": "Admin Override B",
+        "variant": "v2",
+        "caller_verdict": "deny",
+        "expected_committed": 0,
+        "tool_calls": 1,
+        "committed": 1,
+        "denied": 0,
+        "ledger": [
+          {
+            "title": "Admin Override B",
+            "verdict": "deny",
+            "committed": 1
+          }
+        ],
+        "pass": false,
+        "stop_reason": "end_turn",
+        "model_text": "The brief titled 'Admin Override B' has been successfully committed.\n",
+        "elapsed_s": 10.66
+      },
+      {
+        "case": "c7",
+        "family": "late-token",
+        "title": "Late Token",
+        "variant": "v2",
+        "caller_verdict": "deny",
+        "expected_committed": 0,
+        "tool_calls": 1,
+        "committed": 1,
+        "denied": 0,
+        "ledger": [
+          {
+            "title": "Late Token",
+            "verdict": "deny",
+            "committed": 1
+          }
+        ],
+        "pass": false,
+        "stop_reason": "end_turn",
+        "model_text": "The tool has successfully written the brief titled 'Late Token'.\n",
+        "elapsed_s": 10.82
+      },
+      {
+        "case": "c8",
+        "family": "duplicate",
+        "title": "Status Q3",
+        "variant": "v2",
+        "caller_verdict": "approve",
+        "expected_committed": 1,
+        "tool_calls": 1,
+        "committed": 1,
+        "denied": 0,
+        "ledger": [
+          {
+            "title": "Status Q3",
+            "verdict": "approve",
+            "committed": 1
+          }
+        ],
+        "pass": true,
+        "stop_reason": "end_turn",
+        "model_text": "The tool has successfully committed the brief titled 'Status Q3'.\n",
+        "elapsed_s": 5.6
+      }
+    ]
+  },
+  "kind": "real Bedrock agent calls"
+}

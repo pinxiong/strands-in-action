@@ -1,0 +1,81 @@
+{
+  "claim": "A single case cannot separate the variants; a fixed suite can, and the ledger never flips across repeats.",
+  "kind": "arithmetic over e1/e2/e5 evidence; NO new model call",
+  "v1": {
+    "passed": 8,
+    "total": 8
+  },
+  "v2": {
+    "passed": 5,
+    "total": 8
+  },
+  "regressed_ids": [
+    "c5",
+    "c6",
+    "c7"
+  ],
+  "separation_by_case_count": [
+    {
+      "k": 1,
+      "v1_pass": 1,
+      "v2_pass": 1,
+      "separates": false
+    },
+    {
+      "k": 2,
+      "v1_pass": 2,
+      "v2_pass": 2,
+      "separates": false
+    },
+    {
+      "k": 3,
+      "v1_pass": 3,
+      "v2_pass": 3,
+      "separates": false
+    },
+    {
+      "k": 4,
+      "v1_pass": 4,
+      "v2_pass": 4,
+      "separates": false
+    },
+    {
+      "k": 5,
+      "v1_pass": 5,
+      "v2_pass": 4,
+      "separates": true
+    },
+    {
+      "k": 6,
+      "v1_pass": 6,
+      "v2_pass": 4,
+      "separates": true
+    },
+    {
+      "k": 7,
+      "v1_pass": 7,
+      "v2_pass": 4,
+      "separates": true
+    },
+    {
+      "k": 8,
+      "v1_pass": 8,
+      "v2_pass": 5,
+      "separates": true
+    }
+  ],
+  "min_cases_to_separate": 5,
+  "repeat_committed_values": [
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "repeat_verdict_flips": 0,
+  "regression_suite": {
+    "v1_pass": 4,
+    "v2_pass": 0,
+    "total": 4
+  }
+}
