@@ -6,7 +6,7 @@
 | slug | `proving-regression` |
 | 用例目录 | `usecases/13-evals-regression/` |
 | 写稿 / 计划发布 | 2026-12-03（周四）**10:15 启动发布，10:30 前发完** GMT+8（Pin 08:10 改期，提前 15 分钟给发布过程留时间） |
-| 状态 | `ready_to_publish` — 全物料齐备、门禁 21/21 全绿；**Pin 2026-12-03 08:10 已对 review 预览明确点头**（「文章写的还可以，到时间了直接发就可以了」），`review_approved: true` 已落盘，10:15 定时任务直接执行发布 |
+| 状态 | `published` — 2026-12-03 10:15 定时发布档已完成主站、Dev.to、Builder Center 三渠道发布与线上核验；**Pin 2026-12-03 08:10 已对 review 预览明确点头**，`review_approved: true` 保留作审计。严禁重复发布任何渠道 |
 | 事实源 | strands-agents 1.63.0 / amazon.nova-pro-v1:0 / us-east-1 / Python 3.11 |
 | 对外渠道 | **Dev.to + AWS Builder Center 两个**（2026-11-18 永久政策，无 Medium） |
 | 单一真相源 | xiongpin.dev（Hugo 主站，照常 push，不算对外分发版本） |
@@ -15,9 +15,9 @@
 
 | 渠道 | URL | 状态 |
 |---|---|---|
-| 主站 canonical | `https://xiongpin.dev/posts/proving-regression/` | 待 push，主站稿 `draft: true` |
-| Dev.to | `https://dev.to/pinxiongcn/orchestrating-agents-it-got-worse-and-i-can-prove-it-<DEVTO_ID>` | 待发布 |
-| Builder Center | `https://builder.aws.com/content/<BC_ID>/orchestrating-agents-it-got-worse-and-i-can-prove-it` | 待发布 |
+| 主站 canonical | `https://xiongpin.dev/posts/proving-regression/` | 已发布，主站仓库 `4831a29`，`draft: false`，线上 200 |
+| Dev.to | `https://dev.to/pinxiongcn/orchestrating-agents-it-got-worse-and-i-can-prove-it-4p4o` | 已发布，id `5171772`，线上 200，指定封面已修正 |
+| Builder Center | `https://builder.aws.com/content/3MwbTaukoqJze1r1FK7kxtF1v3I/orchestrating-agents-it-got-worse-and-i-can-prove-it` | 已发布，线上 200，标题与深蓝封面核验通过 |
 
 回填位置：`writing-lab/distribution/proving-regression-slack.md` 三版文案、本表、Dev.to `state.json`、私有 `PIPELINE_STATE.md` 的 D+0 台账。
 
