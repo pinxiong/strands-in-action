@@ -1,0 +1,58 @@
+{
+  "claim": "All six addresses resolve to one identical config hash. A single environment override produces a different hash before any call runs.",
+  "model_calls": 1,
+  "distinct_config_hashes": [
+    "862da4239cf0"
+  ],
+  "base_config_hash": "862da4239cf0",
+  "drifted_config_hash": "fd1f68a1ca36",
+  "drift_detected": true,
+  "real_call": {
+    "invocation": 1,
+    "tool_calls": 1,
+    "agent_constructed": 1,
+    "messages_len": 4,
+    "stop_reason": "end_turn",
+    "model_text": "The record tool has been successfully called with the address name 'AWS Lambda'.\n",
+    "elapsed_s": 10.62
+  },
+  "rows": [
+    {
+      "address": "agentcore",
+      "config_hash": "862da4239cf0",
+      "model_id": "amazon.nova-pro-v1:0",
+      "region": "us-east-1"
+    },
+    {
+      "address": "lambda",
+      "config_hash": "862da4239cf0",
+      "model_id": "amazon.nova-pro-v1:0",
+      "region": "us-east-1"
+    },
+    {
+      "address": "fargate",
+      "config_hash": "862da4239cf0",
+      "model_id": "amazon.nova-pro-v1:0",
+      "region": "us-east-1"
+    },
+    {
+      "address": "app_runner",
+      "config_hash": "862da4239cf0",
+      "model_id": "amazon.nova-pro-v1:0",
+      "region": "us-east-1"
+    },
+    {
+      "address": "eks",
+      "config_hash": "862da4239cf0",
+      "model_id": "amazon.nova-pro-v1:0",
+      "region": "us-east-1"
+    },
+    {
+      "address": "ec2",
+      "config_hash": "862da4239cf0",
+      "model_id": "amazon.nova-pro-v1:0",
+      "region": "us-east-1"
+    }
+  ],
+  "note": "The drifted config is compared as a fixture only; it was never sent to Bedrock, so the article does not claim a eu-west-1 run."
+}

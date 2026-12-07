@@ -1,0 +1,24 @@
+{
+  "claim": "A timeout reaches the request in both contracts, but only the long-lived contract leaves conversation state reachable afterwards.",
+  "model_calls": 1,
+  "real_run": {
+    "tool_calls": 1,
+    "stop_reason": "end_turn",
+    "messages_len": 4,
+    "elapsed_s": 6.17
+  },
+  "fixture_model_calls": 0,
+  "contracts": {
+    "per_request": {
+      "object_owner": "the request",
+      "state_after_timeout": 0,
+      "why": "The request constructs and discards its own Agent; a timeout drops the only reference."
+    },
+    "long_lived": {
+      "object_owner": "the process",
+      "state_after_timeout": 4,
+      "why": "The process still holds the same Agent object, so the accumulated messages survive the failed request."
+    }
+  },
+  "note": "The two contract rows are a labelled fixture derived from object ownership and the measured message count, not two timed-out runs."
+}

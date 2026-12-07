@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 720" width="1440" height="720">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#0a1024"/><stop offset="1" stop-color="#0d1c3a"/>
+</linearGradient>
+</defs>
+<rect width="1440" height="720" fill="url(#bg)"/>
+<text x="60" y="66" font-family="Helvetica,Arial,sans-serif" font-size="40" font-weight="bold" fill="#e8f1ff">Six addresses, one decision tree</text>
+<text x="60" y="104" font-family="Helvetica,Arial,sans-serif" font-size="26" fill="#8fb3e3">Four questions over the measured dimensions. No service is ranked above another.</text>
+
+<rect x="570" y="140" width="300" height="66" rx="12" fill="#16305e" stroke="#3b6fd4" stroke-width="3"/>
+<text x="600" y="182" font-family="Helvetica,Arial,sans-serif" font-size="28" font-weight="bold" fill="#ffffff">one agent definition</text>
+
+<path d="M720 206 V250 H220 V296" fill="none" stroke="#2563eb" stroke-width="3"/>
+<path d="M720 206 V250 H560 V296" fill="none" stroke="#2563eb" stroke-width="3"/>
+<path d="M720 206 V250 H900 V296" fill="none" stroke="#2563eb" stroke-width="3"/>
+<path d="M720 206 V250 H1240 V296" fill="none" stroke="#2563eb" stroke-width="3"/>
+
+<rect x="80" y="296" width="280" height="72" rx="10" fill="#12224a" stroke="#2563eb" stroke-width="2"/>
+<text x="100" y="326" font-family="Helvetica,Arial,sans-serif" font-size="24" fill="#cfe1ff">Is it short-lived</text>
+<text x="100" y="354" font-family="Helvetica,Arial,sans-serif" font-size="24" fill="#cfe1ff">and non-streaming?</text>
+<rect x="420" y="296" width="280" height="72" rx="10" fill="#12224a" stroke="#2563eb" stroke-width="2"/>
+<text x="440" y="326" font-family="Helvetica,Arial,sans-serif" font-size="24" fill="#cfe1ff">Need serverless</text>
+<text x="440" y="354" font-family="Helvetica,Arial,sans-serif" font-size="24" fill="#cfe1ff">with managed memory?</text>
+<rect x="760" y="296" width="280" height="72" rx="10" fill="#12224a" stroke="#2563eb" stroke-width="2"/>
+<text x="780" y="326" font-family="Helvetica,Arial,sans-serif" font-size="24" fill="#cfe1ff">Streaming without</text>
+<text x="780" y="354" font-family="Helvetica,Arial,sans-serif" font-size="24" fill="#cfe1ff">running a cluster?</text>
+<rect x="1100" y="296" width="280" height="72" rx="10" fill="#12224a" stroke="#2563eb" stroke-width="2"/>
+<text x="1120" y="326" font-family="Helvetica,Arial,sans-serif" font-size="24" fill="#cfe1ff">High concurrency or</text>
+<text x="1120" y="354" font-family="Helvetica,Arial,sans-serif" font-size="24" fill="#cfe1ff">maximum control?</text>
+
+<path d="M220 368 V430" fill="none" stroke="#0d9488" stroke-width="3"/>
+<path d="M560 368 V430" fill="none" stroke="#0d9488" stroke-width="3"/>
+<path d="M900 368 V470" fill="none" stroke="#0d9488" stroke-width="3"/>
+<path d="M1240 368 V470" fill="none" stroke="#0d9488" stroke-width="3"/>
+
+<rect x="80" y="430" width="280" height="66" rx="10" fill="#10263f" stroke="#0d9488" stroke-width="2"/>
+<text x="100" y="470" font-family="Helvetica,Arial,sans-serif" font-size="26" fill="#a8e6dd">AWS Lambda</text>
+<rect x="420" y="430" width="280" height="66" rx="10" fill="#10263f" stroke="#0d9488" stroke-width="2"/>
+<text x="440" y="470" font-family="Helvetica,Arial,sans-serif" font-size="26" fill="#a8e6dd">Bedrock AgentCore</text>
+
+<path d="M900 470 H820 V520 H760" fill="none" stroke="#0d9488" stroke-width="3"/>
+<path d="M900 470 H980 V520 H1040" fill="none" stroke="#0d9488" stroke-width="3"/>
+<rect x="620" y="520" width="280" height="66" rx="10" fill="#10263f" stroke="#0d9488" stroke-width="2"/>
+<text x="640" y="560" font-family="Helvetica,Arial,sans-serif" font-size="26" fill="#a8e6dd">Fargate / App Runner</text>
+<rect x="1040" y="520" width="280" height="66" rx="10" fill="#10263f" stroke="#0d9488" stroke-width="2"/>
+<text x="1060" y="560" font-family="Helvetica,Arial,sans-serif" font-size="26" fill="#a8e6dd">Amazon EKS</text>
+
+<path d="M1240 470 H1360 V610 H1240" fill="none" stroke="#0d9488" stroke-width="3"/>
+<rect x="960" y="596" width="280" height="66" rx="10" fill="#10263f" stroke="#0d9488" stroke-width="2"/>
+<text x="980" y="636" font-family="Helvetica,Arial,sans-serif" font-size="26" fill="#a8e6dd">Amazon EC2</text>
+
+<text x="60" y="690" font-family="Helvetica,Arial,sans-serif" font-size="24" fill="#7f9cc4">E6: deterministic fixture, 0 model calls. Official positioning quoted from the Strands deploy guide.</text>
+</svg>

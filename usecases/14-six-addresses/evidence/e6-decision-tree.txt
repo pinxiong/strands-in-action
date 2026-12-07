@@ -1,0 +1,74 @@
+{
+  "claim": "The six official addresses reduce to four invocation dimensions: lifetime and state are measured in e1-e3, streaming and control are mapped from the documentation. The choice is a rule over those dimensions, not a ranking of services.",
+  "model_calls": 0,
+  "source": "Official positioning: strands-facts-baseline.md section 5, https://strandsagents.com/docs/user-guide/sdk/deploy/operating-agents-in-production/ ; lifetime and state measured in e1-e3, streaming and control mapped from documentation.",
+  "dimensions": [
+    "lifetime",
+    "state",
+    "streaming",
+    "control"
+  ],
+  "matrix": [
+    {
+      "address": "agentcore",
+      "name": "Bedrock AgentCore",
+      "lifetime": "per_request",
+      "state": "external",
+      "streaming": true,
+      "control": "managed runtime",
+      "official": "A secure, serverless runtime for deploying and scaling dynamic AI agents and tools",
+      "choose_when": "serverless runtime with managed memory"
+    },
+    {
+      "address": "lambda",
+      "name": "AWS Lambda",
+      "lifetime": "per_request",
+      "state": "none",
+      "streaming": false,
+      "control": "least control",
+      "official": "Serverless option for short-lived agent interactions and batch processing",
+      "choose_when": "short-lived, non-streaming work"
+    },
+    {
+      "address": "fargate",
+      "name": "AWS Fargate",
+      "lifetime": "long_lived",
+      "state": "in_process",
+      "streaming": true,
+      "control": "container",
+      "official": "Containerized deployment with streaming support, ideal for interactive applications",
+      "choose_when": "interactive streaming without running a cluster"
+    },
+    {
+      "address": "app_runner",
+      "name": "AWS App Runner",
+      "lifetime": "long_lived",
+      "state": "in_process",
+      "streaming": true,
+      "control": "container + autoscale",
+      "official": "Containerized + streaming + automated deployment, scaling, load balancing",
+      "choose_when": "interactive streaming without running a cluster"
+    },
+    {
+      "address": "eks",
+      "name": "Amazon EKS",
+      "lifetime": "long_lived",
+      "state": "in_process",
+      "streaming": true,
+      "control": "orchestration",
+      "official": "Containerized + streaming, ideal for interactive / high-concurrency",
+      "choose_when": "high-concurrency streaming you orchestrate yourself"
+    },
+    {
+      "address": "ec2",
+      "name": "Amazon EC2",
+      "lifetime": "long_lived",
+      "state": "in_process",
+      "streaming": true,
+      "control": "maximum control",
+      "official": "Maximum control and flexibility for high-volume or specialized infrastructure",
+      "choose_when": "specialised infrastructure with maximum control"
+    }
+  ],
+  "note": "Deterministic fixture. It does not rank the services and does not claim any of them was deployed in this bench."
+}

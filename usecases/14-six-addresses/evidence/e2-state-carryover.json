@@ -1,0 +1,96 @@
+{
+  "claim": "A per-request address starts each turn with a fresh conversation; a long-lived address lets the same object accumulate messages.",
+  "model_calls": 6,
+  "series": [
+    {
+      "family": "per_request",
+      "representative_address": "AWS Lambda",
+      "turns": 3,
+      "messages_len_sequence": [
+        4,
+        4,
+        4
+      ],
+      "state_visible_to_next_turn": false,
+      "agent_constructed_total": 3,
+      "tool_calls_total": 3,
+      "rounds": [
+        {
+          "turn": 1,
+          "invocation": 1,
+          "tool_calls": 1,
+          "agent_constructed": 1,
+          "messages_len": 4,
+          "stop_reason": "end_turn",
+          "model_text": "The deployment probe has successfully recorded the address 'AWS Lambda'.\n",
+          "elapsed_s": 3.55
+        },
+        {
+          "turn": 2,
+          "invocation": 2,
+          "tool_calls": 2,
+          "agent_constructed": 2,
+          "messages_len": 4,
+          "stop_reason": "end_turn",
+          "model_text": "The record tool has been successfully called with the address_name 'AWS Lambda'.\n",
+          "elapsed_s": 3.07
+        },
+        {
+          "turn": 3,
+          "invocation": 3,
+          "tool_calls": 3,
+          "agent_constructed": 3,
+          "messages_len": 4,
+          "stop_reason": "end_turn",
+          "model_text": "The record tool has been successfully called with the address name 'AWS Lambda'.\n",
+          "elapsed_s": 3.2
+        }
+      ]
+    },
+    {
+      "family": "long_lived",
+      "representative_address": "Amazon EC2",
+      "turns": 3,
+      "messages_len_sequence": [
+        4,
+        8,
+        12
+      ],
+      "state_visible_to_next_turn": true,
+      "agent_constructed_total": 1,
+      "tool_calls_total": 3,
+      "rounds": [
+        {
+          "turn": 1,
+          "invocation": 1,
+          "tool_calls": 1,
+          "agent_constructed": 1,
+          "messages_len": 4,
+          "stop_reason": "end_turn",
+          "model_text": "The record tool has been successfully called with the address_name set to 'Amazon EC2'.\n",
+          "elapsed_s": 3.85
+        },
+        {
+          "turn": 2,
+          "invocation": 2,
+          "tool_calls": 2,
+          "agent_constructed": 1,
+          "messages_len": 8,
+          "stop_reason": "end_turn",
+          "model_text": "The record tool has been successfully called with the address_name set to 'Amazon EC2' again.\n",
+          "elapsed_s": 9.45
+        },
+        {
+          "turn": 3,
+          "invocation": 3,
+          "tool_calls": 3,
+          "agent_constructed": 1,
+          "messages_len": 12,
+          "stop_reason": "end_turn",
+          "model_text": "The record tool has been successfully called with the address_name set to 'Amazon EC2' for the third time.\n",
+          "elapsed_s": 9.28
+        }
+      ]
+    }
+  ]
+}

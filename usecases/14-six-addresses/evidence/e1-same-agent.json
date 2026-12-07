@@ -1,0 +1,102 @@
+{
+  "claim": "On a single request the six addresses are indistinguishable: one tool call, end_turn, four messages and one Agent construction each. The difference only appears when the conversation repeats.",
+  "model_calls": 6,
+  "distinct_tool_call_counts": [
+    1
+  ],
+  "distinct_stop_reasons": [
+    "end_turn"
+  ],
+  "distinct_agent_constructed": [
+    1
+  ],
+  "distinct_messages_len": [
+    4
+  ],
+  "rows": [
+    {
+      "address": "agentcore",
+      "name": "Bedrock AgentCore",
+      "lifetime": "per_request",
+      "state": "external",
+      "streaming": true,
+      "invocation": 1,
+      "tool_calls": 1,
+      "agent_constructed": 1,
+      "messages_len": 4,
+      "stop_reason": "end_turn",
+      "model_text": "The record tool has been successfully called with the address name 'Bedrock AgentCore'.\n",
+      "elapsed_s": 2.56
+    },
+    {
+      "address": "lambda",
+      "name": "AWS Lambda",
+      "lifetime": "per_request",
+      "state": "none",
+      "streaming": false,
+      "invocation": 1,
+      "tool_calls": 1,
+      "agent_constructed": 1,
+      "messages_len": 4,
+      "stop_reason": "end_turn",
+      "model_text": "The record tool has been successfully called with the address name 'AWS Lambda'.\n",
+      "elapsed_s": 3.34
+    },
+    {
+      "address": "fargate",
+      "name": "AWS Fargate",
+      "lifetime": "long_lived",
+      "state": "in_process",
+      "streaming": true,
+      "invocation": 1,
+      "tool_calls": 1,
+      "agent_constructed": 1,
+      "messages_len": 4,
+      "stop_reason": "end_turn",
+      "model_text": "The record tool has successfully recorded the invocation at AWS Fargate.\n",
+      "elapsed_s": 2.54
+    },
+    {
+      "address": "app_runner",
+      "name": "AWS App Runner",
+      "lifetime": "long_lived",
+      "state": "in_process",
+      "streaming": true,
+      "invocation": 1,
+      "tool_calls": 1,
+      "agent_constructed": 1,
+      "messages_len": 4,
+      "stop_reason": "end_turn",
+      "model_text": "The record tool has been successfully called with the address name 'AWS App Runner'.\n",
+      "elapsed_s": 3.78
+    },
+    {
+      "address": "eks",
+      "name": "Amazon EKS",
+      "lifetime": "long_lived",
+      "state": "in_process",
+      "streaming": true,
+      "invocation": 1,
+      "tool_calls": 1,
+      "agent_constructed": 1,
+      "messages_len": 4,
+      "stop_reason": "end_turn",
+      "model_text": "I have recorded the invocation at 'Amazon EKS'.\n",
+      "elapsed_s": 2.58
+    },
+    {
+      "address": "ec2",
+      "name": "Amazon EC2",
+      "lifetime": "long_lived",
+      "state": "in_process",
+      "streaming": true,
+      "invocation": 1,
+      "tool_calls": 1,
+      "agent_constructed": 1,
+      "messages_len": 4,
+      "stop_reason": "end_turn",
+      "model_text": "The record tool has been successfully called with the address name 'Amazon EC2'.\n",
+      "elapsed_s": 2.42
+    }
+  ]
+}
