@@ -6,7 +6,7 @@
 | slug | `six-addresses` |
 | 用例目录 | `usecases/14-six-addresses/` |
 | 写稿 / 计划发布 | 2026-12-06（周日）夜备齐 → **2026-12-07（周一）10:15 启动发布，10:30 前发完** GMT+8（Pin 12-06 20:16 指令） |
-| 状态 | `review` — 全文与物料已备齐，等 Pin 对 review 预览点头；**Pin 明确点头前不发布任何渠道** |
+| 状态 | `published` — 2026-12-07 三渠道全部收口（Pin 05:45 点头授权，定时档执行）；线上 URL 见下表，门禁与线上核验全绿 |
 | 事实源 | strands-agents 1.63.0 / amazon.nova-pro-v1:0 / us-east-1 / Python 3.11 |
 | 对外渠道 | **Dev.to + AWS Builder Center 两个**（2026-11-18 永久政策，无 Medium） |
 | 单一真相源 | xiongpin.dev（Hugo 主站，照常 push，不算对外分发版本） |
@@ -15,11 +15,24 @@
 
 | 渠道 | URL | 状态 |
 |---|---|---|
-| 主站 canonical | `https://xiongpin.dev/posts/six-addresses/` | 待发布（主站稿已就位，`draft: false`） |
-| Dev.to | `https://dev.to/pinxiongcn/orchestrating-agents-same-agent-six-addresses-<DEVTO_ID>` | 待发布（`publish/devto.md` 已就位，正文图绝对 URL） |
-| Builder Center | `https://builder.aws.com/content/<BC_ID>/orchestrating-agents-same-agent-six-addresses` | 待发布（`publish/six-addresses.md` 已就位） |
+| 主站 canonical | `https://xiongpin.dev/posts/six-addresses/` | 已发布 `e2ab653`，`draft: false`，HTTP 200、标题正确、深蓝 `cover.png` 1400×788 |
+| Dev.to | `https://dev.to/pinxiongcn/orchestrating-agents-same-agent-six-addresses-3fd9` | 已发布 id `5203084`，HTTP 200、canonical 指回主站、`cover-devto.png?v=1` 1200×504 已生效、正文 3 图绝对 URL 全部 200 |
+| Builder Center | `https://builder.aws.com/content/3N8TXzWfHJF9VoBHwauDuY9FFuR/orchestrating-agents-same-agent-six-addresses` | 已发布，正式 `/content/` URL 200、标题正确、og:image 为深蓝 `prod-assets.../cove.webp` 1400×788、母版链接可见、正文 3 图全部 200 |
 
 回填位置：`writing-lab/distribution/six-addresses-slack.md` 三版文案、本表、私有 `PIPELINE_STATE.md` 的 D+0 台账。
+
+## UC14 D+0 收口（2026-12-07 15:2x GMT+8）
+
+| 项 | 值 |
+|---|---|
+| review 硬门 | `review_approved: true` / `review_approved_at: 2026-12-07T05:45:57+08:00` / `stage: approved`（非 published），三项全满足，未自改任何字段 |
+| 发布前门禁 | `check_publish_gate.py` 21/21 exit 0；`check_review_delivery.py` 3/3 PASS；`final_check.py` ×4 各 0 项；`build_devto.py --check` in sync/0 重写；`build_covers.py --check` ALL PASS；`hugo -D` exit 0 |
+| 主站 | `git pull --rebase` + push `4831a29..e2ab653`（13 files）；公开仓库 `2092717..39e83c6`（29 读者内容文件，`review/` 泄漏 0） |
+| Dev.to | POST 201，id `5203084`，一次带上 `main_image`（无需 UC13 式的二次 PUT 修封面）；`me/published` 中 `published: True` |
+| BC | `run` 在 `cover` 步因「首次上传落库后同图 assetId 不变」被误判 FAIL（§16）；按 §11 只读核验 `saved:true` + `prod-assets.../cove.webp` 确认封面已落库，单会话内重写 body + preview + publish 收口（§15），脚本未虚报 PASS |
+| 线上核验 | 三渠道文章页 200、标题正确；主站 3 张 PNG、Dev.to 3 张 media2 代理 WebP、BC 3 张 prod-assets WebP 均 HTTP 200 且为真实图像；`verify_live_covers.py` **ALL AUTOMATED CHANNELS PASS**（SITE 1400×788 / DEVTO 1200×504 / BC 1400×788 深蓝） |
+| 渠道政策 | 仅 Dev.to + BC 两个对外渠道；Slack 三版链接块只列 BC / Dev.to，无 Medium、无主站 Blog 链接；无任何 Medium 物料 |
+| 幂等 | 未重复发布 UC13 或 UC14 任何渠道；发布前查重 Dev.to 账号 28 篇中 UC14 命中 0 |
 
 ## 门禁命令
 
