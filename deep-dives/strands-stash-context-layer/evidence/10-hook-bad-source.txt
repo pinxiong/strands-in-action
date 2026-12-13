@@ -1,0 +1,4 @@
+error: invalid value 'bogus' for '--source <SOURCE>'
+  [possible values: claude, kiro, codex, strands]
+
+For more information, try '--help'.

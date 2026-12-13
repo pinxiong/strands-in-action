@@ -1,0 +1,10 @@
+Mount
+  name: stashlab
+  state: ready
+  health: ok
+  uptime: 0s
+  version: 0.1.0
+  mount_point: /tmp/stash-deepdive/mount
+  directory consumption: 0% (122.5 KiB of 1 GiB)
+Sources
+  issues (mcp): started

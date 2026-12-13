@@ -1,0 +1,3 @@
+    Starting daemon, logs under /private/tmp/stash-deepdive/state/logs/daemon
+     Created "stashlab" at /tmp/stash-deepdive/mount, starting
+note: Stash sends anonymous usage analytics, a ping five minutes after the first mount is ready, then one a day: version, OS, runtime, which agent harnesses are attached, and the number of sources of each kind. No names, paths, or content. To opt out, run `stash usage-analytics disable`.

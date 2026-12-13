@@ -1,0 +1,17 @@
+0  00-version  ::  stash --version
+0  01-create  ::  stash create stashlab --config /tmp/stash-deepdive/stash.toml
+0  02-create-again  ::  stash create stashlab --config /tmp/stash-deepdive/stash.toml
+1  03-create-changed  ::  stash create stashlab --config /tmp/stash-deepdive/stash-changed.toml
+0  04-status  ::  stash status stashlab
+0  05-tools  ::  stash tool list stashlab
+0  06-tool-call  ::  stash tool call stashlab issues/list_issues --input {}
+0  07-jq-filter  ::  jq -c .items[] | select(.title | test("payments"; "i")) /tmp/stash-deepdive/mount/mcp/issues/_tools_results/list_issues/20261212T232531042Z-d309cb58/content/1.json
+0  08-failed-call  ::  stash tool call stashlab issues/failing_probe --input {}
+1  09-bad-log-level  ::  stash --log-level bogus status stashlab
+1  10-hook-bad-source  ::  stash hook --event turn-end --source bogus --name stashlab
+0  11-note  ::  stash note save (stdin)
+1  12-readonly-edit  ::  append to _sources/local.md
+0  12-update  ::  stash update stashlab --config /tmp/stash-deepdive/stash.toml
+0  13-mcp-tools  ::  stash mcp (stdio)
+0  14-compact  ::  stash compact stashlab --target-percent 1
+0  15-status-after  ::  stash status stashlab

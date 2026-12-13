@@ -1,0 +1,14 @@
+{
+  "called_at": "2026-12-12T23:25:31Z",
+  "content": [
+    {
+      "bytes": 29,
+      "file": "content/1.txt",
+      "type": "text"
+    }
+  ],
+  "input": {},
+  "is_error": true,
+  "structured": null,
+  "tool": "failing_probe"
+}

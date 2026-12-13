@@ -1,0 +1,1 @@
+2026-12-12T23:25:30.535509Z ERROR stash::commands: create: mount already exists with a different configuration; delete it with `--remove-data` before redefining it, or change it with `stash update`

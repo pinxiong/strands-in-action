@@ -1,0 +1,12 @@
+# Schematic config. run_bench.sh writes this file with absolute paths for the
+# current checkout under $BENCH_ROOT/stash.toml.
+
+mount_point = "/tmp/stash-deepdive/mount"
+
+[extraction]
+enabled = true
+
+[sources.issues]
+kind = "mcp"
+command = "/usr/bin/python3"
+args = ["<REPO>/deep-dives/strands-stash-context-layer/src/fixture_mcp.py"]

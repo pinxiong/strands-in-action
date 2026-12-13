@@ -1,0 +1,3 @@
+TOOL                  DESCRIPTION                            SCHEMA
+issues/failing_probe  Always report a tool error             /tmp/stash-deepdive/mount/mcp/issues/_tools/failing_probe.json
+issues/list_issues    Return all issues as one JSON payload  /tmp/stash-deepdive/mount/mcp/issues/_tools/list_issues.json

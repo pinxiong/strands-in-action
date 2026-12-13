@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 788" width="1400" height="788" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <linearGradient id="bgDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2547"/>
+      <stop offset="1" stop-color="#14407c"/>
+    </linearGradient>
+    <marker id="covArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7db4ff"/>
+    </marker>
+  </defs>
+
+  <rect width="1400" height="788" fill="url(#bgDark)"/>
+  <circle cx="1350" cy="40" r="290" fill="#16407a"/>
+  <circle cx="30" cy="770" r="230" fill="#103258"/>
+
+  <rect x="96" y="88" width="322" height="38" rx="19" fill="#2f6fd0"/>
+  <text x="114" y="113" font-family="ui-monospace, Menlo, monospace" font-size="17" font-weight="700" letter-spacing="1" fill="#ffffff">DEEP DIVE / SOURCE READING</text>
+
+  <text x="108" y="286" font-size="60" font-weight="800" fill="#ffffff">Inside Strands Stash</text>
+  <text x="108" y="364" font-size="60" font-weight="800" fill="#7db4ff">11% of 122 KiB</text>
+  <text x="110" y="424" font-size="22" fill="#c3d6f2">AWS's newest context layer, read at the source.</text>
+  <text x="110" y="458" font-size="22" fill="#c3d6f2">A tool returned 2,000 records. The answer stayed in a file.</text>
+
+  <rect x="820" y="145" width="500" height="180" rx="12" fill="none" stroke="#4d86d6" stroke-width="1.8"/>
+  <text x="840" y="176" font-family="ui-monospace, Menlo, monospace" font-size="15" letter-spacing="1" fill="#7db4ff">WHAT THE AGENT SEES</text>
+  <text x="840" y="210" font-family="ui-monospace, Menlo, monospace" font-size="16" fill="#dbe8ff">[partial view, the whole answer is in the</text>
+  <text x="840" y="238" font-family="ui-monospace, Menlo, monospace" font-size="16" fill="#dbe8ff"> folder above: content/1.json: 11% of 122 KiB; …]</text>
+  <text x="840" y="266" font-family="ui-monospace, Menlo, monospace" font-size="16" fill="#dbe8ff">[preview: 2000 records in .items]</text>
+  <text x="840" y="294" font-family="ui-monospace, Menlo, monospace" font-size="16" fill="#9cc2ff">... and 1520 more records of items</text>
+
+  <line x1="1070" y1="325" x2="1070" y2="380" stroke="#7db4ff" stroke-width="2.5" marker-end="url(#covArr)"/>
+  <text x="1088" y="358" font-family="ui-monospace, Menlo, monospace" font-size="15" fill="#8fb3e3">jq .items</text>
+
+  <rect x="820" y="385" width="240" height="105" rx="12" fill="none" stroke="#4d86d6" stroke-width="1.8"/>
+  <text x="940" y="440" font-size="42" font-weight="700" fill="#ffffff" text-anchor="middle">480</text>
+  <text x="940" y="470" font-size="13" fill="#9cc2ff" text-anchor="middle">rows kept in the view</text>
+
+  <rect x="1080" y="385" width="240" height="105" rx="12" fill="none" stroke="#4d86d6" stroke-width="1.8"/>
+  <text x="1200" y="440" font-size="42" font-weight="700" fill="#7db4ff" text-anchor="middle">1,520</text>
+  <text x="1200" y="470" font-size="13" fill="#9cc2ff" text-anchor="middle">records left out</text>
+
+  <rect x="820" y="520" width="500" height="110" rx="12" fill="none" stroke="#4d86d6" stroke-width="1.8"/>
+  <text x="1070" y="560" font-size="22" font-weight="600" fill="#ffffff" text-anchor="middle">An explicit fetch, not a page fault</text>
+  <text x="1070" y="592" font-family="ui-monospace, Menlo, monospace" font-size="16" fill="#8fb3e3" text-anchor="middle">jq returns exactly 5 payments rows</text>
+
+  <text x="110" y="700" font-family="ui-monospace, Menlo, monospace" font-size="16" fill="#8fb3e3">stash 0.1.0  ·  source main@1ccb53d  ·  16 workspace crates  ·  no model call</text>
+</svg>

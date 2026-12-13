@@ -1,0 +1,3 @@
+Compacted "stashlab"
+  removed: 0 files (0 B)
+  directory consumption: 0% (122.5 KiB of 1 GiB)

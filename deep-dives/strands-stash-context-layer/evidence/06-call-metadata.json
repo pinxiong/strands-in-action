@@ -1,0 +1,14 @@
+{
+  "called_at": "2026-12-12T23:25:31Z",
+  "content": [
+    {
+      "bytes": 124920,
+      "file": "content/1.json",
+      "type": "text"
+    }
+  ],
+  "input": {},
+  "is_error": false,
+  "structured": null,
+  "tool": "list_issues"
+}

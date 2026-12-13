@@ -1,0 +1,15 @@
+{
+  "source": "evidence/06-tool-call.txt plus mount/mcp/issues/_tools_results/list_issues/20261212T232531042Z-d309cb58/content/1.json",
+  "whole_chars": 124920,
+  "whole_bytes": 124920,
+  "records_in_result": 2000,
+  "records_declared_in_view": 2000,
+  "records_kept_in_view": 480,
+  "records_left_out": 1520,
+  "view_chars": 14595,
+  "view_share_percent": 11.7,
+  "chars_saved": 110325,
+  "min_saving_threshold": 300,
+  "clears_min_saving": true,
+  "decode_matches_leading_records": true
+}

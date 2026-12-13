@@ -1,0 +1,4 @@
+  /tmp/stash-deepdive/mount/mcp/issues/_tools_results/failing_probe/20261212T232531109Z-b4ad9171/
+  call_metadata.json  content/1.txt
+[the tool reported an error]
+upstream 503: gateway refused
