@@ -9,10 +9,11 @@ review_parent_id: WSdrEHYYl12wXeBtcyWUSa
 review_link: https://www.workbuddy.cn/space/d/7d0s5M1HYTd2SCoZC8EBOd
 
 Status: **R5 four-perspective release gate closed, final PASS on the current
-revision.** All quality gates green, all publish materials prepared and
-archived. **Nothing has been published to any channel.** `PIPELINE_STATE.md`
-keeps `current_piece: UC14`, `last_published_date: 2026-12-07`,
-`stage: published`. Pin's go-ahead is required before any channel is released.
+revision; released 2026-12-13 to the main site, Dev.to and Builder Center.**
+All quality gates green, all publish materials archived, all live links
+verified. `PIPELINE_STATE.md` keeps `current_piece: UC14`,
+`last_published_date: 2026-12-07`, `stage: published` — a deep-dive does not
+move any UC-series state field.
 
 ## R5 review gate (added at Pin's 2026-12-13 request)
 
@@ -132,18 +133,44 @@ in item 6. Raw evidence and scripts live in the repository at
 - Body length 25,099 chars / 3,665 words, far below the 40,000 cap.
 - No gate was lowered, no stage changed, and no UC-series state field moved.
 
-## Release (not executed)
+## Release (executed 2026-12-13)
 
-Still to do after Pin's go-ahead: main-site push -> Dev.to POST/PUT +
-publish -> Builder Center run/publish -> per-channel HTTP 200 / title /
-og:image / 6-figure verification -> back-fill the Slack copy, this index and
-the release ledger. No edits to the body within 30 minutes of release.
+Pin chose to publish immediately under the timeliness-event exception (a
+first source-level reading of a brand-new AWS product), overriding the usual
+"no weekend" rule. Order: main-site push -> Dev.to POST -> Builder Center
+run/publish -> per-channel verification -> back-fill. No edits to the body
+within 30 minutes of release.
 
-Today is Sunday 2026-12-13; `strands-publishing-policy.md` says no weekend
-release unless there is a timeliness event. Monday 2026-12-14 10:00 is an
-allowed slot: the policy lists Monday under "can publish", the 10:15/10:30
-early slot was specified by Pin for UC13/UC14, and deep-dives are not bound
-by the usecase cadence.
+| Channel | Live URL | Verification |
+|---|---|---|
+| Main site (canonical) | https://xiongpin.dev/posts/strands-stash/ | HTTP 200, title correct, og:image `cover.png`, 6 figures |
+| Dev.to | https://dev.to/pinxiongcn/inside-strands-stash-a-source-level-reading-of-awss-newest-context-layer-3b8e | POST 201 / id `5251512`, `me/published` count 1, HTTP 200, canonical back to main site, og:image `cover-devto.png?v=1`, 6 body images HTTP 200 |
+| Builder Center | https://builder.aws.com/content/3NOrQYIAIkcNTfSHIJGpgthiLZt/inside-strands-stash-a-source-level-reading-of-awss-newest-context-layer | HTTP 200, title correct, og:image hero `3NOs4Flau7coCPGY7OeePjKR4Jj/cove.webp`, 6 body images + cover in Preview |
+
+`verify_live_covers.py` -> **ALL AUTOMATED CHANNELS PASS** (SITE 1400×788 /
+DEVTO 1200×504 / BC 1400×788, all dark-blue gradient). Medium is `MANUAL` and
+ignored under the 2026-11-18 permanent policy.
+
+### D+0 ledger (deep-dive, does not touch the UC-series PIPELINE_STATE)
+
+- Title: `Inside Strands Stash: A Source-Level Reading of AWS's Newest Context Layer`
+- Channels: Dev.to + Builder Center (main site is canonical, not a distribution channel)
+- Release time: 2026-12-13 10:40 GMT+8 = 02:40 UTC (main site push 10:25, Dev.to POST 10:27, BC publish 10:40; live verification 10:41)
+- Body: 25,099 chars / 3,665 words; 15 fenced blocks (14 quoted source/evidence blocks + 1 clone block); 6 figures; 25 evidence files
+- Gate: `check_publish_gate.py --type deep-dive` 26/26 PASS; UC14 regression 21/21 PASS; `check_review_delivery.py --readme` 3 PASS; `final_check.py` ×4 0 findings; `hugo -D` exit 0
+- Back-fill: Slack A/B/C (3 + 3 links), this index, BC `state.json`, Chinese framework, private outline, review synthesis
+
+### Two platform realities encountered during release (recorded, not defects)
+
+- Builder Center's tag vocabulary has no `strands` or `context`; only `ai`
+  and `agents` were applied. This matches UC14's BC draft, which deliberately
+  ships `tags: ["ai", "agents"]`.
+- `publish.py run` stopped at the known `cover` false-failure (§11/§16:
+  async asset save, assetId unchanged). Per the troubleshooting playbook we
+  reopened the editor, read `COVER_SAVED_JS` (`saved: true`, deep-blue
+  1400×788 `cove.webp`), then rewrote body + preview + publish in one session
+  (§15). `step_publish` did not print "You're live" (§19), so success was
+  established by the live URL HTTP 200 + title + og:image + cover check.
 
 ## Open question for Pin
 
