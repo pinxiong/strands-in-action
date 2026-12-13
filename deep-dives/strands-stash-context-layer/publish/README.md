@@ -46,15 +46,16 @@ Covers are named by channel, not by a retired platform:
 | `cover-bc.svg` / `cover-bc.png` | 1400x788 | Builder Center hero |
 | `cover-devto.svg` / `cover-devto.png` | 1200x504 | Dev.to |
 
-`cover-medium.*` is a legacy filename from the retired Medium channel. It
-survives on disk only as a gate-compatibility copy, because
-`check_publish_gate.py:366/374` still checks those two paths. Pin ruled on
-2026-11-18 that the historical name stays, so the gate script was not
-changed and no gate was lowered. The legacy files are **not** in this
-dossier, are not shown in the review preview, and are not listed below.
-`make_review_html.py` now prefers `cover-bc.png` and falls back to
-`cover-medium.png` for already-published pieces, with the label
-`Builder Center` instead of `Medium / Builder Center`.
+**Pipeline-wide rename completed 2026-12-13 (Pin's go-ahead).** The 16:9 BC
+hero was once called `cover-medium.*` after the retired Medium channel.
+`check_publish_gate.py` now resolves `cover-bc.*` first with a legacy
+`cover-medium.*` fallback for the 14 already-published pieces;
+`build_covers.py` generates and checks `cover-bc.*`, `make_review_html.py`
+prefers `cover-bc.png`, `verify_live_covers.py` reports the new BC hero source,
+and `aws-builder-center-publish/scripts/publish.py` probes `cover-bc.png`
+before the legacy name. No gate was lowered and no historical asset was
+deleted or renamed. This deep-dive's own `cover-medium.*` compatibility
+copy was removed once the gate no longer depended on it.
 
 `cover-bc.svg/png` are byte-identical to `cover.svg/png`; Builder Center
 keeps its own uploaded copy, so both assets are retained and archived.
@@ -172,10 +173,15 @@ ignored under the 2026-11-18 permanent policy.
   (§15). `step_publish` did not print "You're live" (§19), so success was
   established by the live URL HTTP 200 + title + og:image + cover check.
 
-## Open question for Pin
+## Pipeline-wide rename (closed 2026-12-13)
 
-Whether to do a pipeline-wide rename: teach `check_publish_gate.py` to prefer
-`cover-bc.*` with a legacy fallback, change `build_covers.py` output names,
-and have all future pieces ship `cover-bc.*` while leaving the 14 published
-pieces' files untouched. In R4 only this deep-dive was renamed; apart from
-the preview label and CSS, shared pipeline scripts were left alone.
+Pin approved the pipeline-wide rename. `check_publish_gate.py` now prefers
+`cover-bc.*` with a legacy fallback; `build_covers.py` generates and checks
+the new names; `make_review_html.py`, `verify_live_covers.py` and
+`aws-builder-center-publish/scripts/publish.py` resolve the same order.
+Future pieces ship `cover-bc.*`; the 14 published pieces keep their
+`cover-medium.*` files untouched as fallback assets. Regression after the
+change: `build_covers.py --check` ALL PASS (10 slugs, legacy fallback marked),
+deep-dive gate 26/26, UC14 gate 21/21, `verify_live_covers.py` ALL AUTOMATED
+CHANNELS PASS. This deep-dive's `cover-medium.*` compatibility copy was
+deleted (the gate no longer needs it) and the deletion committed.

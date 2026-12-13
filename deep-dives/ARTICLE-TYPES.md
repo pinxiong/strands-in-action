@@ -68,3 +68,12 @@ deep-dive path runs its own strict chain: article / channel drafts / main-site
 post clone blocks, indentation, length, Slack copy, covers, and the
 four-perspective review gate above. This was a policy change made by Mia, not
 left as a user to-do.
+
+## Cover naming (2026-12-13, pipeline-wide)
+
+The 16:9 Builder Center hero is `cover-bc.svg/png` for both types. The former
+`cover-medium.*` name came from the retired Medium channel; the 14 published
+usecases keep those files untouched as fallback assets. `check_publish_gate.py`,
+`build_covers.py`, `make_review_html.py`, `verify_live_covers.py` and
+`aws-builder-center-publish/scripts/publish.py` all resolve `cover-bc.*` first
+and fall back to the legacy name. New pieces never create `cover-medium.*`.

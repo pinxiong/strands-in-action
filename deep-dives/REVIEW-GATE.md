@@ -67,3 +67,7 @@ disposition ledger, per-finding adjudication, and a final PASS recorded for the
 current revision. It also checks the English body, channel drafts, main-site
 post, clone blocks, indentation, length, Slack copy and covers. The UC checks
 are untouched and re-verified against UC14.
+
+Note (2026-12-13): the cover checks in this gate resolve `cover-bc.*` first and
+fall back to the legacy `cover-medium.*` for already-published pieces. A round
+is re-run on the latest revision if any draft or asset changes after a PASS.
