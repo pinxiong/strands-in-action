@@ -105,7 +105,7 @@ current for every item that changed. Unchanged items keep their earlier node.
 | 16 | Dev.to channel draft | https://www.workbuddy.cn/space/d/TInqnozV2i6SuzfCIpm24J |
 | 17 | Builder Center channel draft | https://www.workbuddy.cn/space/d/AaYxRHvF3C6A3U1Tmb5pGS |
 | 18 | Main-site Hugo post | https://www.workbuddy.cn/space/d/5z7GgrOZfdLbp8rgeYE0cX |
-| 19 | Slack copy (placeholder links, to be back-filled after release) | https://www.workbuddy.cn/space/d/n0dfbpqc7pcbrRbhljAoAT |
+| 19 | Slack copy A/B/C (live BC + Dev.to links back-filled) | https://www.workbuddy.cn/space/d/n0dfbpqc7pcbrRbhljAoAT |
 | 20 | This delivery index | https://www.workbuddy.cn/space/d/I8X9zxnJ057lhFJ67P9bPf |
 
 The six figures are inlined in item 1; their SVG/PNG source paths are recorded
